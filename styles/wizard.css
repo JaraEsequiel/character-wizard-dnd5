@@ -1,0 +1,1179 @@
+/* ============================================================
+   Character Wizard — styles/wizard.css
+   ============================================================ */
+
+/* Window */
+.character-wizard .window-content {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.wizard-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  height: 100%;
+}
+
+/* ── Barra de progreso ── */
+.wizard-progress {
+  display: flex;
+  gap: 5px;
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.18);
+  border-bottom: 1px solid var(--color-border-light-tertiary, #555);
+  flex-shrink: 0;
+}
+
+.step-dot {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 0.2s;
+}
+.step-dot.done   { background: var(--dnd5e-color-gold, #b0913a); opacity: 0.55; }
+.step-dot.active { background: var(--dnd5e-color-gold, #b0913a); }
+
+/* ── Body ── */
+.wizard-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  min-height: 0;
+}
+
+.wizard-step-title {
+  font-size: 1.25em;
+  font-weight: 700;
+  margin: 0 0 4px;
+  padding-bottom: 6px;
+  color: var(--color-text-light-primary, #f0ead6);
+  border-bottom: 1px solid var(--dnd5e-color-gold, #b0913a);
+}
+
+.wizard-step-subtitle {
+  font-size: 0.87em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+  margin: 6px 0 16px;
+}
+
+.wizard-loading {
+  text-align: center;
+  padding: 48px;
+  color: var(--color-text-light-secondary, #b5b3a4);
+}
+
+.wizard-empty,
+.wizard-muted {
+  color: var(--color-text-light-secondary, #b5b3a4);
+  font-style: italic;
+  font-size: 0.9em;
+}
+
+/* ── Filtro de compendio ── */
+.wizard-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.wizard-filter-row label {
+  font-size: 0.82em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+  white-space: nowrap;
+}
+
+.wizard-filter-row select {
+  flex: 1;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--color-text-light-primary, #f0ead6);
+  font-size: 0.88em;
+}
+
+/* ── Grid de cards ── */
+.wizard-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 10px;
+}
+
+.wizard-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 8px;
+  border: 2px solid var(--color-border-light-tertiary, #555);
+  border-radius: 6px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.2);
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+  user-select: none;
+}
+
+.wizard-card:hover {
+  border-color: var(--dnd5e-color-gold, #b0913a);
+  background: rgba(176, 145, 58, 0.1);
+  transform: translateY(-1px);
+}
+
+.wizard-card.selected {
+  border-color: var(--dnd5e-color-gold, #b0913a);
+  background: rgba(176, 145, 58, 0.18);
+  box-shadow: 0 0 0 1px var(--dnd5e-color-gold, #b0913a);
+}
+
+.wizard-card img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.wizard-card.selected img {
+  border-color: var(--dnd5e-color-gold, #b0913a);
+}
+
+.card-name {
+  font-size: 0.8em;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+  color: var(--color-text-light-primary, #f0ead6);
+}
+
+/* ── Paso de Nivel ── */
+.wizard-level-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 20px;
+}
+
+.wizard-level-row input[type="number"] {
+  width: 84px;
+  font-size: 2.2em;
+  text-align: center;
+  padding: 6px;
+  border: 2px solid var(--dnd5e-color-gold, #b0913a);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--color-text-light-primary, #f0ead6);
+}
+
+.level-max {
+  font-size: 1.2em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+}
+
+.wizard-stat-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wizard-stat {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  border-radius: 8px;
+  padding: 12px 20px;
+  min-width: 100px;
+}
+
+.stat-value {
+  font-size: 1.8em;
+  font-weight: 700;
+  color: var(--dnd5e-color-gold, #b0913a);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+  margin-top: 4px;
+}
+
+/* ── Tabla de rasgos de clase ── */
+.class-traits-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.class-trait-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 12px;
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.class-trait-row:last-child { border-bottom: none; }
+.class-trait-row:nth-child(even) { background: rgba(0, 0, 0, 0.25); }
+
+.trait-label {
+  font-size: 0.8em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+  align-self: center;
+}
+
+.trait-value {
+  font-size: 0.92em;
+  color: var(--color-text-light-primary, #f0ead6);
+  align-self: center;
+  line-height: 1.4;
+}
+
+/* ── Secciones de competencias ── */
+.proficiency-section {
+  margin-bottom: 18px;
+}
+
+.proficiency-section h3 {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.prof-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.82em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.prof-tag.armor { background: rgba(100, 60, 20, 0.4); border: 1px solid #8b5e2a; color: #e8c87a; }
+.prof-tag.save  { background: rgba(30, 70, 120, 0.4); border: 1px solid #3a6fa0; color: #7ab8e8; }
+.prof-tag.skill { background: rgba(30, 90, 50, 0.4);  border: 1px solid #3a8050; color: #7ae8a0; }
+.prof-tag.tool  { background: rgba(70, 50, 100, 0.4); border: 1px solid #6050a0; color: #b07ae8; }
+.prof-tag.feat  { background: rgba(130, 40, 40, 0.4); border: 1px solid #a03a3a; color: #e88080; }
+
+/* ── Info box ── */
+.wizard-info-box {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 14px;
+  background: rgba(40, 70, 110, 0.3);
+  border: 1px solid #3a6fa0;
+  border-radius: 6px;
+  font-size: 0.88em;
+  color: #aacde8;
+  margin-bottom: 12px;
+}
+
+.wizard-info-box i { margin-top: 2px; color: #7ab8e8; }
+
+/* ── Feat expandible ── */
+.feat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.feat-details {
+  border: 1px solid var(--dnd5e-color-gold, #b0913a);
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(140, 110, 30, 0.12);
+}
+
+.feat-details summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  font-size: 1em;
+  font-weight: 700;
+  color: var(--color-text-light-primary, #f0ead6);
+}
+
+.feat-details summary::-webkit-details-marker { display: none; }
+
+.feat-details summary .fa-star {
+  color: var(--dnd5e-color-gold, #b0913a);
+  font-size: 1em;
+}
+
+.feat-name { flex: 1; }
+
+.feat-chevron {
+  font-size: 0.75em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+  transition: transform 0.2s;
+}
+
+.feat-details[open] .feat-chevron {
+  transform: rotate(180deg);
+}
+
+.feat-details summary:hover {
+  background: rgba(176, 145, 58, 0.1);
+}
+
+.feat-description {
+  padding: 12px 16px;
+  font-size: 0.88em;
+  color: var(--color-text-light-primary, #f0ead6);
+  line-height: 1.6;
+  border-top: 1px solid rgba(176, 145, 58, 0.3);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.feat-description p { margin: 0 0 8px; }
+.feat-description p:last-child { margin-bottom: 0; }
+.feat-description strong { color: var(--dnd5e-color-gold, #b0913a); }
+
+/* ── Tool search ── */
+.tool-search-box {
+  margin-top: 10px;
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(0,0,0,0.2);
+}
+
+.tool-search-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid transparent;
+}
+
+.tool-search-input-row i {
+  color: var(--color-text-light-secondary, #b5b3a4);
+  font-size: 0.85em;
+}
+
+.tool-search-input-row input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--color-text-light-primary, #f0ead6);
+  font-size: 0.9em;
+}
+
+.tool-search-input-row input::placeholder {
+  color: var(--color-text-light-secondary, #b5b3a4);
+}
+
+.tool-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  border-top: 1px solid var(--color-border-light-tertiary, #555);
+}
+
+.tool-result-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: background 0.12s;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.tool-result-item:last-child { border-bottom: none; }
+
+.tool-result-item:hover {
+  background: rgba(176, 145, 58, 0.12);
+}
+
+.tool-result-item img {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+
+.tool-result-name {
+  flex: 1;
+  font-size: 0.88em;
+  color: var(--color-text-light-primary, #f0ead6);
+}
+
+.tool-result-source {
+  font-size: 0.73em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+  white-space: nowrap;
+}
+
+.tool-add-icon {
+  font-size: 0.75em;
+  color: var(--dnd5e-color-gold, #b0913a);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.tool-result-item:hover .tool-add-icon { opacity: 1; }
+
+.tool-search-hint {
+  padding: 8px 12px;
+}
+
+.tool-filter-badge {
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.75em;
+  font-weight: 700;
+  background: rgba(176, 145, 58, 0.2);
+  border: 1px solid var(--dnd5e-color-gold, #b0913a);
+  color: var(--dnd5e-color-gold, #b0913a);
+  white-space: nowrap;
+}
+
+.selected-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.remove-tool {
+  cursor: pointer;
+  font-size: 0.75em;
+  opacity: 0.6;
+  transition: opacity 0.1s;
+}
+
+.remove-tool:hover { opacity: 1; }
+
+/* ── Resumen ── */
+.wizard-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  border-radius: 6px;
+}
+
+.summary-row.plain {
+  padding: 7px 14px;
+  justify-content: space-between;
+}
+
+.summary-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--dnd5e-color-gold, #b0913a);
+  flex-shrink: 0;
+}
+
+.summary-label {
+  font-size: 0.73em;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+}
+
+.summary-value {
+  font-size: 0.98em;
+  font-weight: 600;
+  color: var(--color-text-light-primary, #f0ead6);
+}
+
+/* ── Botón crear ── */
+.wizard-create-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 1.05em;
+  font-weight: 700;
+  background: linear-gradient(135deg, #5a2e0e 0%, #8b6914 100%);
+  border: 1px solid var(--dnd5e-color-gold, #b0913a);
+  border-radius: 6px;
+  color: #fef3d0;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.wizard-create-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* ── Footer de navegación ── */
+.wizard-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  border-top: 1px solid var(--color-border-light-tertiary, #555);
+  background: rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+}
+
+.step-indicator {
+  font-size: 0.85em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+}
+
+.step-indicator strong {
+  color: var(--color-text-light-primary, #f0ead6);
+}
+
+/* ── Botón en Actor Directory ── */
+.character-wizard-btn {
+  white-space: nowrap;
+}
+
+/* ── Selector de dote de trasfondo (Paso 5, múltiples opciones) ── */
+.feat-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.feat-option {
+  border: 2px solid var(--color-border-light-tertiary, #555);
+  border-radius: 6px;
+  padding: 10px 14px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.feat-option:hover {
+  border-color: var(--color-text-hyperlink, #c9a227);
+  background: rgba(201, 162, 39, 0.07);
+}
+
+.feat-option.selected {
+  border-color: var(--color-text-hyperlink, #c9a227);
+  background: rgba(201, 162, 39, 0.15);
+}
+
+.feat-option-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.feat-option-header .fas.fa-star {
+  color: var(--color-text-hyperlink, #c9a227);
+  font-size: 0.85em;
+}
+
+.feat-check-icon {
+  margin-left: auto;
+  color: #7dcf7d;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.feat-option.selected .feat-check-icon {
+  opacity: 1;
+}
+
+.feat-option-desc {
+  margin-top: 6px;
+  font-size: 0.8em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+  line-height: 1.5;
+  max-height: 80px;
+  overflow-y: auto;
+  pointer-events: none;
+}
+
+/* ── Selector de habilidades de clase (Paso 6) ── */
+.skill-choice-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.skill-choice-tag {
+  padding: 4px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border-light-secondary, #6b6b4c);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-light-primary, #f0ead6);
+  cursor: pointer;
+  font-size: 0.85em;
+  transition: background 0.15s, border-color 0.15s;
+  user-select: none;
+}
+
+.skill-choice-tag:hover:not(.disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--color-text-hyperlink, #c9a227);
+}
+
+.skill-choice-tag.chosen {
+  background: rgba(201, 162, 39, 0.25);
+  border-color: var(--color-text-hyperlink, #c9a227);
+  color: #f0e0a0;
+  font-weight: 600;
+}
+
+.skill-choice-tag.disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.choice-counter {
+  margin-left: 8px;
+  font-size: 0.8em;
+  font-weight: normal;
+  color: var(--color-text-light-secondary, #b5b3a4);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+
+.choice-counter.complete {
+  color: #7dcf7d;
+  background: rgba(0, 120, 0, 0.2);
+}
+
+/* ── Paso 7: Bonos de características del trasfondo ── */
+.ability-mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.ability-mode-card {
+  border: 2px solid var(--color-border-light-tertiary, #555);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.04);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.ability-mode-card:hover {
+  border-color: var(--color-text-hyperlink, #c9a227);
+  background: rgba(201, 162, 39, 0.08);
+}
+
+.ability-mode-card.selected {
+  border-color: var(--color-text-hyperlink, #c9a227);
+  background: rgba(201, 162, 39, 0.18);
+}
+
+.mode-title {
+  font-size: 1.3em;
+  font-weight: 700;
+  color: var(--color-text-light-primary, #f0ead6);
+  margin-bottom: 4px;
+}
+
+.mode-desc {
+  font-size: 0.8em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+}
+
+.ability-assign-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.ability-assign-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.assign-label {
+  min-width: 120px;
+  font-size: 0.9em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+}
+
+.ability-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ability-tag {
+  padding: 5px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border-light-secondary, #6b6b4c);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-light-primary, #f0ead6);
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.ability-tag:hover {
+  border-color: var(--color-text-hyperlink, #c9a227);
+  background: rgba(201, 162, 39, 0.1);
+}
+
+.ability-tag.primary {
+  background: rgba(201, 162, 39, 0.3);
+  border-color: #c9a227;
+  color: #ffe08a;
+  font-weight: 700;
+}
+
+.ability-tag.secondary {
+  background: rgba(100, 180, 120, 0.2);
+  border-color: #64b478;
+  color: #a8e6b8;
+  font-weight: 600;
+}
+
+.ability-preview {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  border: 1px solid var(--color-border-light-tertiary, #555);
+}
+
+.ability-preview-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ability-preview-label {
+  font-size: 0.85em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+}
+
+.ability-preview-bonus {
+  font-weight: 700;
+  color: #ffe08a;
+  font-size: 1em;
+}
+
+/* ── Paso 8: Equipo inicial ── */
+.equipment-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.equipment-option-card {
+  border: 2px solid var(--color-border-light-tertiary, #555);
+  border-radius: 6px;
+  padding: 10px 14px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.equipment-option-card:hover {
+  border-color: var(--color-text-hyperlink, #c9a227);
+  background: rgba(201, 162, 39, 0.07);
+}
+
+.equipment-option-card.selected {
+  border-color: var(--color-text-hyperlink, #c9a227);
+  background: rgba(201, 162, 39, 0.15);
+}
+
+.equipment-option-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.option-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  font-size: 0.78em;
+  font-weight: 700;
+  color: var(--color-text-light-secondary, #b5b3a4);
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.equipment-option-card.selected .option-badge {
+  background: rgba(201, 162, 39, 0.3);
+  border-color: var(--color-text-hyperlink, #c9a227);
+  color: #ffe08a;
+}
+
+.equipment-option-items {
+  flex: 1;
+  font-size: 0.9em;
+  color: var(--color-text-light-primary, #f0ead6);
+  line-height: 1.4;
+}
+
+.equip-check-icon {
+  color: #7dcf7d;
+  opacity: 0;
+  transition: opacity 0.15s;
+  font-size: 0.85em;
+}
+
+.equipment-option-card.selected .equip-check-icon {
+  opacity: 1;
+}
+
+/* Trinket */
+.trinket-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(100, 50, 120, 0.2);
+  border: 1px solid #7050a0;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 0.92em;
+}
+
+.trinket-result .fas.fa-gem {
+  color: #b07ae8;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.trinket-text {
+  color: var(--color-text-light-primary, #f0ead6);
+  line-height: 1.4;
+}
+
+.trinket-btn {
+  padding: 6px 16px;
+  font-size: 0.88em;
+  font-weight: 600;
+  background: rgba(100, 50, 120, 0.25);
+  border: 1px solid #7050a0;
+  border-radius: 5px;
+  color: #c8a8f0;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.trinket-btn:hover {
+  background: rgba(100, 50, 120, 0.4);
+  opacity: 0.9;
+}
+
+/* ── Paso 9: Especie — info de la especie seleccionada ── */
+.species-info-box {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding: 10px 16px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  border-radius: 6px;
+}
+
+.species-info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.species-info-item .fas {
+  color: var(--dnd5e-color-gold, #b0913a);
+  font-size: 0.85em;
+  width: 14px;
+  text-align: center;
+}
+
+.species-info-label {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+}
+
+.species-info-value {
+  font-size: 0.92em;
+  font-weight: 600;
+  color: var(--color-text-light-primary, #f0ead6);
+}
+
+/* ── Paso 10: Historia ── */
+.history-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.history-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history-item label {
+  font-size: 0.9em;
+  font-weight: 700;
+  color: var(--dnd5e-color-gold, #b0913a);
+}
+
+.history-input {
+  width: 100%;
+  min-height: 80px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  border-radius: 6px;
+  color: var(--color-text-light-primary, #f0ead6);
+  padding: 10px;
+  font-family: inherit;
+  font-size: 0.9em;
+  resize: vertical;
+}
+
+.history-input:focus {
+  border-color: var(--dnd5e-color-gold, #b0913a);
+  outline: none;
+}
+
+/* ── Paso 11: Idiomas ── */
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.language-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.language-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--dnd5e-color-gold, #b0913a);
+}
+
+.language-card.selected {
+  background: rgba(176, 145, 58, 0.2);
+  border-color: var(--dnd5e-color-gold, #b0913a);
+  color: #ffe08a;
+}
+
+.language-name {
+  font-size: 0.88em;
+  font-weight: 600;
+}
+
+.check-icon {
+  font-size: 0.75em;
+  color: #7dcf7d;
+  opacity: 0;
+}
+
+/* ── Paso 4: Progresión ── */
+.advancement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.advancement-item {
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  border-radius: 6px;
+}
+.adv-title {
+  font-weight: 700;
+  color: var(--dnd5e-color-gold, #b0913a);
+  margin-bottom: 4px;
+}
+.adv-summary {
+  font-size: 0.9em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+}
+
+/* ── Paso 10: Puntuaciones Base ── */
+.points-indicator {
+  text-align: center;
+  margin: 10px 0;
+  font-size: 1.1em;
+  color: var(--color-text-light-primary, #f0ead6);
+}
+.points-indicator strong { color: var(--dnd5e-color-gold, #b0913a); }
+
+.ability-scores-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.ability-score-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  border-radius: 8px;
+}
+.ability-score-card label {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.score-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.score-val {
+  font-size: 1.6em;
+  font-weight: 700;
+  min-width: 30px;
+  text-align: center;
+}
+.score-controls button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  line-height: 1;
+}
+
+/* ── Paso 11: Derivadas ── */
+.derived-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.derived-card {
+  text-align: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid var(--dnd5e-color-gold, #b0913a);
+  border-radius: 10px;
+}
+.derived-card .val { font-size: 2.2em; font-weight: 800; color: #fff; }
+.derived-card .lab { font-size: 0.8em; text-transform: uppercase; color: var(--dnd5e-color-gold, #b0913a); }
+
+/* ── Paso 13: Conjuros ── */
+.spell-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.spell-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  background: rgba(0,0,0,0.2);
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.spell-card img { width: 32px; height: 32px; border-radius: 4px; }
+.spell-card.selected { border-color: var(--dnd5e-color-gold, #b0913a); background: rgba(176, 145, 58, 0.15); }
+
+/* ── Paso 15/16: Identidad y Forma ── */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.identity-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.avatar-picker {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--dnd5e-color-gold, #b0913a);
+  cursor: pointer;
+}
+.avatar-picker img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-picker .overlay {
+  position: absolute; bottom: 0; width: 100%; background: rgba(0,0,0,0.6);
+  color: #fff; text-align: center; padding: 4px 0; font-size: 0.8em;
+  opacity: 0; transition: opacity 0.2s;
+}
+.avatar-picker:hover .overlay { opacity: 1; }
+
+.summary-box {
+  padding: 20px;
+  background: rgba(0,0,0,0.4);
+  border-radius: 8px;
+  text-align: center;
+  font-size: 1.2em;
+  margin-bottom: 20px;
+}
+

@@ -1,0 +1,17 @@
+{
+  "id": "character-wizard",
+  "title": "Character Wizard",
+  "description": "Asistente guiado de creación de personajes para D&D 5e.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "12",
+    "verified": "14"
+  },
+  "relationships": {
+    "systems": [
+      { "id": "dnd5e", "compatibility": { "minimum": "3.0" } }
+    ]
+  },
+  "esmodules": ["scripts/main.js"],
+  "styles": ["styles/wizard.css"]
+}
