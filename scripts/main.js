@@ -1,12 +1,25 @@
 import { WizardApp } from "./wizard.js";
 
+// ── Configuración ─────────────────────────────────────────────────────────────
+
+Hooks.once("init", () => {
+  game.settings.register("character-wizard", "shopActorId", {
+    name: "ID del Actor Tienda",
+    hint: "Creado automáticamente por el módulo.",
+    scope: "world",
+    config: false,
+    type: String,
+    default: "",
+  });
+});
+
+// ── Inyección del botón ───────────────────────────────────────────────────────
+
 function injectButton(root) {
-  // Soporta jQuery (html[0]) y HTMLElement plano (V14)
   const el = root instanceof HTMLElement ? root : root[0];
   if (!el) return;
   const actions = el.querySelector(".header-actions");
   if (!actions) return;
-  // Evitar duplicados
   if (actions.querySelector(".character-wizard-btn")) return;
   const btn = document.createElement("button");
   btn.type = "button";
@@ -16,8 +29,7 @@ function injectButton(root) {
   actions.prepend(btn);
 }
 
-Hooks.once("ready", () => {
-  // Inyectar en el directory ya renderizado
+Hooks.once("ready", async () => {
   const existing = document.querySelector("#actors .header-actions");
   if (existing && !existing.querySelector(".character-wizard-btn")) {
     const btn = document.createElement("button");
@@ -27,7 +39,78 @@ Hooks.once("ready", () => {
     btn.addEventListener("click", () => new WizardApp().render({ force: true }));
     existing.prepend(btn);
   }
-
-  // Hook para re-renders futuros (cambio de tab, refresh, etc.)
   Hooks.on("renderActorDirectory", (_app, html) => injectButton(html));
+
+  // Auto-crear tienda de equipo (solo GM)
+  if (game.user.isGM) {
+    _ensureShopActor().catch(err => console.error("Character Wizard | Error creando tienda:", err));
+  }
 });
+
+// ── Tienda de equipo ──────────────────────────────────────────────────────────
+
+async function _ensureShopActor() {
+  // Buscar por flag de módulo para sobrevivir renombres
+  let shopActor = game.actors.find(a => a.getFlag("character-wizard", "isShop") === true);
+
+  if (!shopActor) {
+    console.log("Character Wizard | Creando actor de tienda...");
+
+    shopActor = await Actor.create({
+      name: "Tienda de Equipo Inicial",
+      type: "npc",
+      img: "icons/environment/settlement/market-stall.webp",
+      flags: {
+        "character-wizard": { isShop: true },
+        "item-piles": {
+          data: {
+            enabled: true,
+            type: "merchant",
+            displayTokenType: false,
+            activePlayers: false,
+            infiniteQuantity: true,
+            keepZeroQuantity: false,
+            purchaseOnly: false,
+            hideItemsWithZeroCost: true,
+            logMerchantActivity: false,
+            tax: 0,
+          },
+        },
+      },
+    });
+
+    await _populateShopItems(shopActor);
+    ui.notifications.info(`Character Wizard | Tienda "${shopActor.name}" creada y equipada.`);
+  }
+
+  await game.settings.set("character-wizard", "shopActorId", shopActor.id);
+  return shopActor;
+}
+
+async function _populateShopItems(actor) {
+  const VALID_TYPES = new Set(["weapon", "equipment", "tool", "consumable", "backpack"]);
+  const items = [];
+
+  for (const pack of game.packs) {
+    if (pack.metadata.packageName !== "dnd5e") continue;
+    if (pack.metadata.type !== "Item") continue;
+    try {
+      const docs = await pack.getDocuments();
+      for (const doc of docs) {
+        if (!VALID_TYPES.has(doc.type)) continue;
+        const obj = doc.toObject();
+        delete obj._id;
+        items.push(obj);
+      }
+    } catch (_) {}
+  }
+
+  if (!items.length) return;
+
+  // Crear en lotes para no saturar la request
+  const BATCH = 100;
+  for (let i = 0; i < items.length; i += BATCH) {
+    await actor.createEmbeddedDocuments("Item", items.slice(i, i + BATCH));
+  }
+  console.log(`Character Wizard | Tienda equipada con ${items.length} ítems.`);
+}

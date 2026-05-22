@@ -42,71 +42,67 @@
   {{/if}}
   {{/if}}
 
-  {{!-- PASO 2 — Nivel --}}
+  {{!-- PASO 2 — Nivel y Rasgos --}}
   {{#if (eq step 2)}}
-  <h2 class="wizard-step-title">Nivel Inicial</h2>
-  <div class="wizard-level-row">
-    <input type="number" name="level" min="1" max="20" value="{{state.level}}">
-    <span class="level-max">/ 20</span>
-  </div>
-  {{/if}}
-
-  {{!-- PASO 3 — Rasgos de Clase (Base) --}}
-  {{#if (eq step 3)}}
-  <h2 class="wizard-step-title">Rasgos de Clase</h2>
-  <div class="class-traits-grid">
-    <div class="class-trait-row"><span class="trait-label">Dado de Golpe</span><span class="trait-value">d{{state.class.hitDie}}</span></div>
-    <div class="class-trait-row"><span class="trait-label">Salvaciones</span><span class="trait-value">{{#each state.class.saves}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</span></div>
-    <div class="class-trait-row"><span class="trait-label">Armaduras</span><span class="trait-value">
-      {{#if state.class.armorTraining.length}}{{#each state.class.armorTraining}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}{{else}}Ninguna{{/if}}
-    </span></div>
-    <div class="class-trait-row"><span class="trait-label">Armas</span><span class="trait-value">
-      {{#if state.class.weapons.length}}{{#each state.class.weapons}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}{{else}}Ninguna{{/if}}
-    </span></div>
-  </div>
-  {{/if}}
-
-  {{!-- PASO 4 — Progresión (Advancements) --}}
-  {{#if (eq step 4)}}
-  <h2 class="wizard-step-title">Progresión de Nivel</h2>
-  <p class="wizard-step-subtitle">Rasgos obtenidos al llegar al nivel {{state.level}}.</p>
-  <div class="advancement-list">
-    {{#each advancements}}
-    <div class="advancement-item">
-      <div class="adv-title">{{this.title}}</div>
-      <div class="adv-summary">{{{this.summary}}}</div>
+  <div class="bg-detail-hero">
+    <img src="{{state.class.img}}" alt="{{state.class.name}}" class="bg-detail-img">
+    <div class="bg-detail-info">
+      <h2 class="wizard-step-title">{{state.class.name}}</h2>
+      <div class="bg-detail-row">
+        <span class="bg-detail-label"><i class="fas fa-dice-d20"></i> Nivel Inicial</span>
+        <span class="bg-detail-value class-level-inline">
+          <input type="number" name="level" min="1" max="20" value="{{state.level}}">
+          <span class="level-max">/ 20</span>
+        </span>
+      </div>
+      <div class="bg-detail-row">
+        <span class="bg-detail-label"><i class="fas fa-heart"></i> Dado de Golpe</span>
+        <span class="bg-detail-value">d{{state.class.hitDie}} por nivel</span>
+      </div>
+      {{#if state.class.primaryAbility}}
+      <div class="bg-detail-row">
+        <span class="bg-detail-label"><i class="fas fa-star"></i> Atributo Principal</span>
+        <span class="bg-detail-value">{{state.class.primaryAbility}}</span>
+      </div>
+      {{/if}}
+      <div class="bg-detail-row">
+        <span class="bg-detail-label"><i class="fas fa-shield-halved"></i> Salvaciones</span>
+        <span class="bg-detail-value">{{#each state.class.saves}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</span>
+      </div>
+      <div class="bg-detail-row">
+        <span class="bg-detail-label"><i class="fas fa-shirt"></i> Armaduras</span>
+        <span class="bg-detail-value">{{#if state.class.armorTraining.length}}{{#each state.class.armorTraining}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}{{else}}Ninguna{{/if}}</span>
+      </div>
+      <div class="bg-detail-row">
+        <span class="bg-detail-label"><i class="fas fa-hammer"></i> Armas</span>
+        <span class="bg-detail-value">{{#if state.class.weapons.length}}{{#each state.class.weapons}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}{{else}}Ninguna{{/if}}</span>
+      </div>
     </div>
-    {{/each}}
   </div>
-  {{/if}}
 
-  {{!-- PASO 5 — Especie --}}
-  {{#if (eq step 5)}}
-  <h2 class="wizard-step-title">Elegí tu Especie</h2>
-  {{#if speciesPacks.length}}
-  <div class="wizard-filter-row">
-    <label><i class="fas fa-book"></i> Compendio</label>
-    <select name="filterSpeciesPack">
-      <option value="">— Todas —</option>
-      {{#each speciesPacks}}
-      <option value="{{this.id}}"{{#if (eq @root.state._filterSpeciesPack this.id)}} selected{{/if}}>{{this.label}}</option>
+  {{#each classItemChoiceData}}
+  <div class="class-item-choice-section">
+    <h3 class="species-trait-heading"><i class="fas fa-star"></i> {{this.title}} ({{this.chosen.length}}/{{this.count}})</h3>
+    <div class="wizard-card-grid">
+      {{#each this.poolItems}}
+      <div class="wizard-card{{#if this.chosen}} selected{{/if}}{{#if this.disabled}} disabled{{/if}}"
+           data-action="toggleClassItemChoice"
+           data-advancement-id="{{../advancementId}}"
+           data-uuid="{{this.uuid}}"
+           data-tooltip="{{this.description}}">
+        <img src="{{this.img}}" alt="{{this.name}}">
+        <span class="card-name">{{this.name}}</span>
+      </div>
       {{/each}}
-    </select>
-  </div>
-  {{/if}}
-  <div class="wizard-card-grid">
-    {{#each species}}
-    <div class="wizard-card{{#if (eq @root.state.species._id this._id)}} selected{{/if}}"
-         data-action="pickSpecies" data-packid="{{this.packId}}" data-docid="{{this._id}}">
-      <img src="{{this.img}}" alt="{{this.name}}">
-      <span class="card-name">{{this.name}}</span>
     </div>
-    {{/each}}
   </div>
+  {{/each}}
+
   {{/if}}
 
-  {{!-- PASO 6 — Trasfondo --}}
-  {{#if (eq step 6)}}
+  {{!-- PASO 3 — Especie --}}
+  {{!-- PASO 3 — Trasfondo --}}
+  {{#if (eq step 3)}}
   <h2 class="wizard-step-title">Elegí tu Trasfondo</h2>
   {{#if bgPacks.length}}
   <div class="wizard-filter-row">
@@ -130,10 +126,38 @@
   </div>
   {{/if}}
 
-  {{!-- PASO 7 — Dote de Trasfondo --}}
-  {{#if (eq step 7)}}
-  <h2 class="wizard-step-title">Dote de Trasfondo</h2>
+  {{!-- PASO 4 — Detalles del Trasfondo --}}
+  {{#if (eq step 4)}}
+  <div class="bg-detail-hero">
+    <img src="{{state.background.img}}" alt="{{state.background.name}}" class="bg-detail-img">
+    <div class="bg-detail-info">
+      <h2 class="wizard-step-title">{{state.background.name}}</h2>
+      {{#if state.proficiencies.skills.length}}
+      <div class="bg-detail-row">
+        <span class="bg-detail-label"><i class="fas fa-scroll"></i> Competencias</span>
+        <span class="bg-detail-value">{{#each state.proficiencies.skills}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</span>
+      </div>
+      {{/if}}
+      {{#if state.bgAbilityOptions.length}}
+      <div class="bg-detail-row">
+        <span class="bg-detail-label"><i class="fas fa-fist-raised"></i> Mejoras de Característica</span>
+        <span class="bg-detail-value">+2 y +1 en {{#each state.bgAbilityOptions}}{{this.label}}{{#unless @last}}, {{/unless}}{{/each}}</span>
+      </div>
+      {{/if}}
+      {{#if state.backgroundFeat}}
+      <div class="bg-detail-row">
+        <span class="bg-detail-label"><i class="fas fa-star"></i> Dote</span>
+        <span class="bg-detail-value">{{state.backgroundFeat.name}}</span>
+      </div>
+      {{/if}}
+    </div>
+  </div>
+  {{#if bgDescription}}
+  <div class="bg-detail-description">{{{bgDescription}}}</div>
+  {{/if}}
   {{#if state.backgroundFeat.options}}
+  <div class="feat-option-section">
+    <h3 class="feat-option-heading"><i class="fas fa-star"></i> Elegí tu Dote</h3>
     <div class="feat-option-list">
       {{#each state.backgroundFeat.options}}
       <div class="feat-option{{#if (eq @root.state.bgChosenFeatUUID this.uuid)}} selected{{/if}}"
@@ -142,54 +166,449 @@
       </div>
       {{/each}}
     </div>
-  {{else}}
-    <div class="feat-details">
-      <h3>{{state.backgroundFeat.name}}</h3>
-      <div class="feat-desc">{{{state.backgroundFeat.description}}}</div>
-    </div>
+  </div>
+  {{/if}}
+  {{#if bgFeatAdvData}}
+  {{#each bgFeatAdvData}}
+  <div class="feat-trait-choices">
+    <h3 class="species-trait-heading"><i class="fas fa-music"></i> {{this.label}} ({{this.chosen.length}}/{{this.count}})</h3>
+    {{#if this.groups}}
+      {{#each this.groups}}
+      <div class="trait-choice-group">
+        <div class="trait-choice-group-label">{{this.label}}</div>
+        <div class="skill-choice-tags">
+          {{#each this.options}}
+          <div class="skill-choice-tag{{#if this.chosen}} chosen{{/if}}{{#if this.disabled}} disabled{{/if}}{{#if this.alreadyOwned}} owned{{/if}}"
+               data-action="toggleFeatTrait"
+               data-feat-uuid="{{../../featUuid}}"
+               data-advancement-id="{{../../advancementId}}"
+               data-key="{{this.key}}">{{this.label}}{{#if this.alreadyOwned}} ✓{{/if}}</div>
+          {{/each}}
+        </div>
+      </div>
+      {{/each}}
+    {{else}}
+      <div class="skill-choice-tags">
+        {{#each this.options}}
+        <div class="skill-choice-tag{{#if this.chosen}} chosen{{/if}}{{#if this.disabled}} disabled{{/if}}{{#if this.alreadyOwned}} owned{{/if}}"
+             data-action="toggleFeatTrait"
+             data-feat-uuid="{{../featUuid}}"
+             data-advancement-id="{{../advancementId}}"
+             data-key="{{this.key}}">{{this.label}}{{#if this.alreadyOwned}} ✓{{/if}}</div>
+        {{/each}}
+      </div>
+    {{/if}}
+  </div>
+  {{/each}}
   {{/if}}
   {{/if}}
 
-  {{!-- PASO 8 — Competencias --}}
+  {{!-- PASO 5 — Equipo de Clase --}}
+  {{#if (eq step 5)}}
+  <h2 class="wizard-step-title">Equipo de Clase</h2>
+  <p class="wizard-step-subtitle">Elegí con qué equipo comienza tu {{state.class.name}}.</p>
+  {{#if classEquipmentOptions.length}}
+  <div class="equipment-ab-grid">
+    {{#each classEquipmentOptions}}
+    <div class="equipment-ab-card{{#if (eq @root.state.classEquipmentChoice @index)}} selected{{/if}}"
+         data-action="pickEquipmentOption" data-index="{{@index}}">
+      <div class="ab-badge">Opción {{#if (eq @index 0)}}A{{else}}B{{/if}}</div>
+      <ul class="ab-item-list">
+        {{#each this.items}}
+        <li><i class="fas fa-{{#if this.isCurrency}}coins{{else}}shield-alt{{/if}}"></i>
+          {{#if (gt this.qty 1)}}{{this.qty}}×&nbsp;{{/if}}{{this.name}}</li>
+        {{/each}}
+      </ul>
+    </div>
+    {{/each}}
+  </div>
+  {{else}}
+  <p class="wizard-muted">Esta clase no tiene opciones de equipo inicial estructurado.</p>
+  {{/if}}
+  {{/if}}
+
+  {{!-- PASO 6 — Equipo del Trasfondo --}}
+  {{#if (eq step 6)}}
+  <h2 class="wizard-step-title">Equipo del Trasfondo</h2>
+  <p class="wizard-step-subtitle">Elegí el equipo inicial de tu trasfondo <strong>{{state.background.name}}</strong>.</p>
+  {{#if bgEquipmentOptions.length}}
+  <div class="equipment-ab-grid">
+    {{#each bgEquipmentOptions}}
+    <div class="equipment-ab-card{{#if (eq @root.state.bgEquipmentChoice @index)}} selected{{/if}}"
+         data-action="pickBgEquipmentOption" data-index="{{@index}}">
+      <div class="ab-badge">Opción {{#if (eq @index 0)}}A{{else}}B{{/if}}</div>
+      <ul class="ab-item-list">
+        {{#each this.items}}
+        <li><i class="fas fa-{{#if this.isCurrency}}coins{{else}}shield-alt{{/if}}"></i>
+          {{#if (gt this.qty 1)}}{{this.qty}}×&nbsp;{{/if}}{{this.name}}</li>
+        {{/each}}
+      </ul>
+    </div>
+    {{/each}}
+  </div>
+  {{else}}
+  <p class="wizard-muted">Este trasfondo no tiene equipo inicial estructurado.</p>
+  {{/if}}
+  {{/if}}
+
+  {{!-- PASO 7 — Equipo Extra --}}
+  {{#if (eq step 7)}}
+  <h2 class="wizard-step-title">Equipo Extra</h2>
+  <p class="wizard-step-subtitle">Todo aventurero parte con una bagatela misteriosa. Tirá para descubrir la tuya.</p>
+  <div class="trinket-panel">
+    {{#if state.trinket.text}}
+    <div class="trinket-result">
+      <i class="fas fa-hat-wizard trinket-icon"></i>
+      <div>
+        <div class="trinket-label">Tu bagatela</div>
+        <div class="trinket-name">{{state.trinket.text}}</div>
+      </div>
+    </div>
+    <button type="button" class="wizard-btn-secondary" data-action="rollTrinket">
+      <i class="fas fa-dice"></i> Tirar de nuevo
+    </button>
+    {{else}}
+    <button type="button" class="wizard-btn-roll" data-action="rollTrinket">
+      <i class="fas fa-dice-d20"></i> Tirar Bagatela
+    </button>
+    <p class="wizard-muted" style="margin-top: 0.8rem">Podés continuar sin bagatela si preferís.</p>
+    {{/if}}
+  </div>
+
+  {{#if itemPilesActive}}
+  <div class="shop-opt-in">
+    <label class="shop-toggle">
+      <input type="checkbox" name="wantShop" {{#if state.wantShop}}checked{{/if}}>
+      <i class="fas fa-store-alt"></i>
+      <span>Visitar la tienda de equipo al crear el personaje</span>
+    </label>
+    <p class="wizard-muted">La tienda se abrirá automáticamente con tu oro disponible.</p>
+  </div>
+  {{/if}}
+  {{/if}}
+
+  {{!-- PASO 8 — Especie --}}
   {{#if (eq step 8)}}
+  <h2 class="wizard-step-title">Elegí tu Especie</h2>
+  {{#if speciesPacks.length}}
+  <div class="wizard-filter-row">
+    <label><i class="fas fa-book"></i> Compendio</label>
+    <select name="filterSpeciesPack">
+      <option value="">— Todas —</option>
+      {{#each speciesPacks}}
+      <option value="{{this.id}}"{{#if (eq @root.state._filterSpeciesPack this.id)}} selected{{/if}}>{{this.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  {{/if}}
+  <div class="wizard-card-grid">
+    {{#each species}}
+    <div class="wizard-card{{#if (eq @root.state.species._id this._id)}} selected{{/if}}"
+         data-action="pickSpecies" data-packid="{{this.packId}}" data-docid="{{this._id}}">
+      <img src="{{this.img}}" alt="{{this.name}}">
+      <span class="card-name">{{this.name}}</span>
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{!-- PASO 9 — Detalles de la Especie --}}
+  {{#if (eq step 9)}}
+  <div class="bg-detail-hero">
+    <img src="{{state.species.img}}" alt="{{state.species.name}}" class="bg-detail-img">
+    <div class="bg-detail-info">
+      <h2 class="wizard-step-title">{{state.species.name}}</h2>
+      {{#if state.species.size}}
+      <div class="bg-detail-row">
+        <span class="bg-detail-label"><i class="fas fa-ruler-vertical"></i> Tamaño</span>
+        <span class="bg-detail-value">{{state.species.size}}</span>
+      </div>
+      {{/if}}
+      {{#if state.species.speed}}
+      <div class="bg-detail-row">
+        <span class="bg-detail-label"><i class="fas fa-running"></i> Velocidad</span>
+        <span class="bg-detail-value">{{state.species.speed}}</span>
+      </div>
+      {{/if}}
+    </div>
+  </div>
+  {{#if speciesDescription}}
+  <div class="bg-detail-description">{{{speciesDescription}}}</div>
+  {{/if}}
+  {{/if}}
+
+  {{!-- PASO 10 — Rasgos de Especie --}}
+  {{#if (eq step 10)}}
+  <h2 class="wizard-step-title">Rasgos de Especie</h2>
+  <p class="wizard-step-subtitle">Configurá los rasgos que otorga tu especie.</p>
+
+  {{#if speciesAdvancements.sizes.length}}
+  <div class="species-trait-section">
+    <h3 class="species-trait-heading"><i class="fas fa-ruler-vertical"></i> Tamaño</h3>
+    <div class="ability-mode-grid">
+      {{#each speciesAdvancements.sizes}}
+      <div class="ability-mode-card{{#if (eq @root.state.speciesSize this.key)}} selected{{/if}}"
+           data-action="pickSpeciesSize" data-sizekey="{{this.key}}">
+        <div class="mode-title">{{this.label}}</div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+  {{/if}}
+
+  {{#each speciesTraitChoiceData}}
+  <div class="species-trait-section">
+    <h3 class="species-trait-heading">{{this.title}} ({{this.chosen.length}}/{{this.count}})</h3>
+    {{#if this.groups}}
+      {{#each this.groups}}
+      <div class="trait-choice-group">
+        <div class="trait-choice-group-label">{{this.label}}</div>
+        <div class="skill-choice-tags">
+          {{#each this.options}}
+          <div class="skill-choice-tag{{#if this.chosen}} chosen{{/if}}{{#if this.disabled}} disabled{{/if}}{{#if this.alreadyOwned}} owned{{/if}}"
+               data-action="toggleSpeciesTrait"
+               data-advancement-id="{{../../advancementId}}"
+               data-key="{{this.key}}">{{this.label}}{{#if this.alreadyOwned}} ✓{{/if}}</div>
+          {{/each}}
+        </div>
+      </div>
+      {{/each}}
+    {{else}}
+      <div class="skill-choice-tags">
+        {{#each this.options}}
+        <div class="skill-choice-tag{{#if this.chosen}} chosen{{/if}}{{#if this.disabled}} disabled{{/if}}{{#if this.alreadyOwned}} owned{{/if}}"
+             data-action="toggleSpeciesTrait"
+             data-advancement-id="{{../advancementId}}"
+             data-key="{{this.key}}">{{this.label}}{{#if this.alreadyOwned}} ✓{{/if}}</div>
+        {{/each}}
+      </div>
+    {{/if}}
+  </div>
+  {{/each}}
+
+  {{#each speciesItemChoiceData}}
+  <div class="species-trait-section">
+    <h3 class="species-trait-heading"><i class="fas fa-award"></i> {{this.title}} ({{this.chosen.length}}/{{this.count}})</h3>
+    <div class="wizard-card-grid">
+      {{#each this.poolItems}}
+      <div class="wizard-card{{#if this.chosen}} selected{{/if}}{{#if this.disabled}} disabled{{/if}}{{#if this.alreadyOwned}} owned{{/if}}"
+           data-action="toggleSpeciesItemChoice"
+           data-advancement-id="{{../advancementId}}"
+           data-uuid="{{this.uuid}}"
+           data-tooltip="{{this.description}}">
+        <img src="{{this.img}}" alt="{{this.name}}">
+        <span class="card-name">{{this.name}}</span>
+        {{#if this.alreadyOwned}}<span class="card-owned-badge">Ya tenés</span>{{/if}}
+      </div>
+      {{/each}}
+    </div>
+    {{#if this.chosenFeatAdvData.length}}
+    {{#each this.chosenFeatAdvData}}
+    <div class="feat-trait-choices">
+      <h3 class="species-trait-heading" style="margin-top:12px"><i class="fas fa-music"></i> {{this.label}} ({{this.chosen.length}}/{{this.count}})</h3>
+      {{#if this.groups}}
+        {{#each this.groups}}
+        <div class="trait-choice-group">
+          <div class="trait-choice-group-label">{{this.label}}</div>
+          <div class="skill-choice-tags">
+            {{#each this.options}}
+            <div class="skill-choice-tag{{#if this.chosen}} chosen{{/if}}{{#if this.disabled}} disabled{{/if}}{{#if this.alreadyOwned}} owned{{/if}}"
+                 data-action="toggleFeatTrait"
+                 data-feat-uuid="{{../../featUuid}}"
+                 data-advancement-id="{{../../advancementId}}"
+                 data-key="{{this.key}}">{{this.label}}{{#if this.alreadyOwned}} ✓{{/if}}</div>
+            {{/each}}
+          </div>
+        </div>
+        {{/each}}
+      {{else}}
+        <div class="skill-choice-tags">
+          {{#each this.options}}
+          <div class="skill-choice-tag{{#if this.chosen}} chosen{{/if}}{{#if this.disabled}} disabled{{/if}}{{#if this.alreadyOwned}} owned{{/if}}"
+               data-action="toggleFeatTrait"
+               data-feat-uuid="{{../featUuid}}"
+               data-advancement-id="{{../advancementId}}"
+               data-key="{{this.key}}">{{this.label}}{{#if this.alreadyOwned}} ✓{{/if}}</div>
+          {{/each}}
+        </div>
+      {{/if}}
+    </div>
+    {{/each}}
+    {{/if}}
+  </div>
+  {{/each}}
+
+  {{#if speciesAdvancements.grantedTraits.length}}
+  <div class="species-trait-section">
+    <h3 class="species-trait-heading"><i class="fas fa-check-circle"></i> Rasgos Fijos</h3>
+    <div class="skill-choice-tags">
+      {{#each speciesAdvancements.grantedTraits}}
+      <div class="skill-choice-tag chosen" style="pointer-events:none">{{this.label}}</div>
+      {{/each}}
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if speciesAdvancements.grantedItems.length}}
+  <div class="species-trait-section">
+    <h3 class="species-trait-heading"><i class="fas fa-star"></i> Rasgos Otorgados</h3>
+    <div class="granted-items-list">
+      {{#each speciesAdvancements.grantedItems}}
+      <div class="granted-item">
+        <img src="{{this.img}}" alt="{{this.name}}" class="granted-item-img">
+        <span class="granted-item-name">{{this.name}}</span>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+  {{/if}}
+
+  {{#unless speciesAdvancements}}
+  <p class="wizard-muted" style="margin-top:20px">Esta especie no tiene rasgos configurables.</p>
+  {{/unless}}
+  {{/if}}
+
+  {{!-- PASO 11 — Competencias --}}
+  {{#if (eq step 11)}}
   <h2 class="wizard-step-title">Competencias</h2>
   {{#if skillChoices}}
   <div class="proficiency-section">
     <h3>Habilidades de Clase ({{skillChoices.chosen}}/{{skillChoices.count}})</h3>
     <div class="skill-choice-tags">
       {{#each skillChoices.pool}}
+      <div class="skill-choice-tag{{#if this.chosen}} chosen{{/if}}{{#if this.disabled}} disabled{{/if}}{{#if this.alreadyOwned}} owned{{/if}}"
+           data-action="toggleClassSkill" data-skillkey="{{this.key}}">{{this.label}}{{#if this.alreadyOwned}} ✓{{/if}}</div>
+      {{/each}}
+    </div>
+  </div>
+  {{/if}}
+
+  {{#each classToolChoiceData}}
+  <div class="proficiency-section">
+    <h3>{{this.title}} ({{this.chosen.length}}/{{this.count}})</h3>
+    <div class="skill-choice-tags">
+      {{#each this.options}}
+      <div class="skill-choice-tag{{#if this.chosen}} chosen{{/if}}{{#if this.disabled}} disabled{{/if}}{{#if this.alreadyOwned}} owned{{/if}}"
+           data-action="toggleClassToolChoice"
+           data-advancement-id="{{../advancementId}}"
+           data-key="{{this.key}}">{{this.label}}{{#if this.alreadyOwned}} ✓{{/if}}</div>
+      {{/each}}
+    </div>
+  </div>
+  {{/each}}
+
+  {{#if expertiseData}}
+  <div class="wizard-section expertise-section">
+    <h3>Pericia <span class="wizard-counter {{#if expertiseData.full}}full{{/if}}">{{expertiseData.chosen.length}} / {{expertiseData.needed}}</span></h3>
+    <p class="wizard-muted">Elegí {{expertiseData.needed}} habilidades donde ya tenés competencia para duplicar tu bonificador. Las opciones se actualizan al elegir habilidades de clase arriba.</p>
+    <div class="skill-choice-tags expertise-tags">
+      {{#each expertiseData.options}}
+      {{#unless this.hidden}}
       <div class="skill-choice-tag{{#if this.chosen}} chosen{{/if}}{{#if this.disabled}} disabled{{/if}}"
-           data-action="toggleClassSkill" data-skillkey="{{this.key}}">{{this.label}}</div>
+           data-action="toggleExpertise" data-skillkey="{{this.key}}">
+        {{this.label}}
+      </div>
+      {{/unless}}
+      {{/each}}
+    </div>
+    {{#unless expertiseData.hasProficient}}
+    <p class="wizard-muted wizard-hint-arrow">↑ Primero elegí habilidades de clase arriba.</p>
+    {{/unless}}
+  </div>
+  {{/if}}
+
+  {{#if weaponMasteryData}}
+  <div class="wizard-section weapon-mastery-section">
+    <h3>Maestría de Armas <span class="wizard-counter {{#if weaponMasteryData.full}}full{{/if}}">{{weaponMasteryData.chosen.length}} / {{weaponMasteryData.needed}}</span></h3>
+    <p class="wizard-muted">Elegí {{weaponMasteryData.needed}} armas con las que tenés competencia para aplicar su propiedad de maestría.</p>
+    <div class="skill-choice-tags">
+      {{#each weaponMasteryData.options}}
+      <div class="skill-choice-tag{{#if this.chosen}} chosen{{/if}}{{#if this.disabled}} disabled{{/if}}"
+           data-action="toggleWeaponMastery" data-weaponkey="{{this.key}}">
+        {{this.label}}
+      </div>
       {{/each}}
     </div>
   </div>
   {{/if}}
   {{/if}}
 
-  {{!-- PASO 9 — Bonos de Características --}}
-  {{#if (eq step 9)}}
+  {{!-- PASO 12 — Mejoras (Trasfondo) --}}
+  {{#if (eq step 12)}}
   <h2 class="wizard-step-title">Mejoras de Características</h2>
+  {{#if state.bgAbilityOptions.length}}
   <div class="ability-mode-grid">
     <div class="ability-mode-card{{#if (eq state.bgAbilityMode 'split')}} selected{{/if}}" data-action="setBgMode" data-mode="split">
       <div class="mode-title">+2 / +1</div>
+      <div class="mode-desc">Una característica +2, otra +1</div>
     </div>
     <div class="ability-mode-card{{#if (eq state.bgAbilityMode 'equal')}} selected{{/if}}" data-action="setBgMode" data-mode="equal">
       <div class="mode-title">+1 / +1 / +1</div>
+      <div class="mode-desc">Tres características +1</div>
     </div>
   </div>
+  {{#if (eq state.bgAbilityMode 'equal')}}
+  <div class="ability-tag-row" style="margin-top:14px">
+    {{#each state.bgAbilityOptions}}
+    <span class="ability-tag secondary">+1 {{this.label}}</span>
+    {{/each}}
+  </div>
+  {{else if (eq state.bgAbilityMode 'split')}}
+  <div class="ability-assign-section">
+    <div class="ability-assign-row">
+      <span class="assign-label">+2 a:</span>
+      <div class="ability-tag-row">
+        {{#each state.bgAbilityOptions}}
+        <div class="ability-tag{{#if (eq @root.state.bgAbilityPrimary this.key)}} primary{{/if}}"
+             data-action="setBgPrimary" data-abilitykey="{{this.key}}">{{this.label}}</div>
+        {{/each}}
+      </div>
+    </div>
+    {{#if state.bgAbilityPrimary}}
+    <div class="ability-assign-row">
+      <span class="assign-label">+1 a:</span>
+      <div class="ability-tag-row">
+        {{#each state.bgAbilityOptions}}
+        {{#unless (eq this.key @root.state.bgAbilityPrimary)}}
+        <div class="ability-tag{{#if (eq @root.state.bgAbilitySecondary this.key)}} secondary{{/if}}"
+             data-action="setBgSecondary" data-abilitykey="{{this.key}}">{{this.label}}</div>
+        {{/unless}}
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+  </div>
+  {{/if}}
+  {{else}}
+  <p class="wizard-muted" style="margin-top:10px">Este trasfondo no otorga mejoras de características.</p>
+  {{/if}}
   {{/if}}
 
-  {{!-- PASO 10 — Puntuaciones Base --}}
-  {{#if (eq step 10)}}
+  {{!-- PASO 13 — Puntuaciones Base --}}
+  {{#if (eq step 13)}}
   <h2 class="wizard-step-title">Puntuaciones Base</h2>
-  <div class="ability-mode-grid">
-    <div class="ability-mode-card{{#if (eq state.abilities.mode 'array')}} selected{{/if}}" data-action="setAbilityMode" data-mode="array">Standard Array</div>
-    <div class="ability-mode-card{{#if (eq state.abilities.mode 'buy')}} selected{{/if}}" data-action="setAbilityMode" data-mode="buy">Point Buy</div>
-    <div class="ability-mode-card{{#if (eq state.abilities.mode 'roll')}} selected{{/if}}" data-action="setAbilityMode" data-mode="roll">Tirar (4d6)</div>
+  <div class="ability-mode-grid" style="grid-template-columns: repeat(3,1fr)">
+    <div class="ability-mode-card{{#if (eq state.abilities.mode 'array')}} selected{{/if}}" data-action="setAbilityMode" data-mode="array">
+      <div class="mode-title" style="font-size:1em">Standard Array</div>
+    </div>
+    <div class="ability-mode-card{{#if (eq state.abilities.mode 'buy')}} selected{{/if}}" data-action="setAbilityMode" data-mode="buy">
+      <div class="mode-title" style="font-size:1em">Point Buy</div>
+    </div>
+    <div class="ability-mode-card{{#if (eq state.abilities.mode 'roll')}} selected{{/if}}" data-action="setAbilityMode" data-mode="roll">
+      <div class="mode-title" style="font-size:1em">Tirar (4d6)</div>
+    </div>
   </div>
 
   {{#if (eq state.abilities.mode 'buy')}}
   <div class="points-indicator">Puntos restantes: <strong>{{pointsRemaining}}</strong></div>
+  {{/if}}
+
+  {{#if (eq state.abilities.mode 'roll')}}
+  <div style="text-align:center; margin: 10px 0">
+    <button type="button" class="trinket-btn" data-action="rollAbilityScores">
+      <i class="fas fa-dice-d20"></i> Tirar todos los dados
+    </button>
+  </div>
   {{/if}}
 
   <div class="ability-scores-grid">
@@ -202,7 +621,8 @@
           <span class="score-val">{{this.base}}</span>
           <button type="button" data-action="buyAbilityScore" data-ability="{{this.key}}" data-delta="1" {{#unless this.canInc}}disabled{{/unless}}>+</button>
         {{else if (eq @root.state.abilities.mode 'array')}}
-          <select data-action="assignAbilityScore" data-ability="{{this.key}}">
+          <select data-ability="{{this.key}}">
+            {{#unless (eq this.base 10)}}<option value="{{this.base}}" selected>{{this.base}}</option>{{/unless}}
             <option value="10" {{#if (eq this.base 10)}}selected{{/if}}>10</option>
             {{#each @root.state.abilities.arrayPool}}
             <option value="{{this}}">{{this}}</option>
@@ -217,8 +637,8 @@
   </div>
   {{/if}}
 
-  {{!-- PASO 11 — Estadísticas Derivadas --}}
-  {{#if (eq step 11)}}
+  {{!-- PASO 14 — Estadísticas Derivadas --}}
+  {{#if (eq step 14)}}
   <h2 class="wizard-step-title">Estadísticas Finales</h2>
   <div class="derived-stats-grid">
     <div class="derived-card"><div class="val">{{derived.ac}}</div><div class="lab">CA</div></div>
@@ -228,40 +648,230 @@
   </div>
   {{/if}}
 
-  {{!-- PASO 12 — Equipo --}}
-  {{#if (eq step 12)}}
-  <h2 class="wizard-step-title">Equipo Inicial</h2>
-  {{#each classEquipmentOptions}}
-  <div class="equipment-option-card{{#if (eq @root.state.classEquipmentChoice @index)}} selected{{/if}}"
-       data-action="pickEquipmentOption" data-index="{{@index}}">{{this.label}}</div>
-  {{/each}}
+
+
+  {{!-- PASO 15 — Conjuros --}}
+  {{#if (eq step 15)}}
+  <h2 class="wizard-step-title">Conjuros Iniciales</h2>
+
+  {{#if spellcastingInfo}}
+  <p class="spell-info-text">{{spellcastingInfo}}</p>
   {{/if}}
 
-  {{!-- PASO 13 — Conjuros --}}
-  {{#if (eq step 13)}}
-  <h2 class="wizard-step-title">Conjuros Iniciales</h2>
-  <div class="spell-grid">
-    {{#each availableSpells}}
-    <div class="spell-card{{#if this.chosen}} selected{{/if}}" 
-         data-action="toggleSpell" data-docid="{{this._id}}" data-packid="{{this.packId}}">
-      <img src="{{this.img}}">
-      <span>{{this.name}} (Nivel {{this.level}})</span>
+  <div class="wizard-filter-row spell-filter-row">
+    {{#if spellPacks.length}}
+    <label><i class="fas fa-book"></i> Compendio</label>
+    <select name="filterSpellPack" class="spell-pack-select">
+      <option value="">— Todos —</option>
+      {{#each spellPacks}}
+      <option value="{{this.id}}"{{#if (eq @root.state._filterSpellPack this.id)}} selected{{/if}}>{{this.label}}</option>
+      {{/each}}
+    </select>
+    {{/if}}
+    <label><i class="fas fa-search"></i></label>
+    <input type="text" name="spellSearch" class="spell-search-input" placeholder="Buscar conjuro..." value="{{state._spellSearch}}">
+  </div>
+
+  {{#if spellCounts.cantrips}}
+  <div class="spell-section">
+    <div class="spell-section-header">
+      <h3>Cantrips</h3>
+      <span class="spell-counter {{#if (gte chosenCantripsCount spellCounts.cantrips)}}full{{/if}}">
+        {{chosenCantripsCount}} / {{spellCounts.cantrips}}
+      </span>
     </div>
-    {{/each}}
+    <div class="spell-grid">
+      {{#each availableCantrips}}
+      <div class="spell-card{{#if this.chosen}} selected{{/if}}{{#if this.disabled}} disabled{{/if}}{{#if this.alreadyOwned}} owned{{/if}}"
+           data-action="toggleSpell" data-docid="{{this._id}}" data-packid="{{this.packId}}"
+           data-name="{{this.name}}" data-img="{{this.img}}" data-spelltype="cantrip">
+        <img src="{{this.img}}">
+        <div class="spell-info">
+          <span class="spell-name">{{this.name}}</span>
+          {{#if this.alreadyOwned}}<span class="spell-owned-badge">Ya poseído</span>{{/if}}
+        </div>
+        <button class="spell-preview-btn" data-action="previewSpell" data-uuid="{{this.uuid}}" title="Ver descripción">
+          <i class="fas fa-book-open"></i>
+        </button>
+      </div>
+      {{/each}}
+    </div>
   </div>
   {{/if}}
 
-  {{!-- PASO 14 — Historia --}}
-  {{#if (eq step 14)}}
-  <h2 class="wizard-step-title">Historia</h2>
-  <textarea name="upbringing" class="history-input" placeholder="Crianza...">{{state.history.upbringing}}</textarea>
-  <textarea name="motivation" class="history-input" placeholder="Motivación...">{{state.history.motivation}}</textarea>
+  {{#if spellCounts.spells}}
+  <div class="spell-section">
+    <div class="spell-section-header">
+      <h3>Conjuros del Grimorio</h3>
+      <span class="spell-counter {{#if (gte chosenClassSpellsCount spellCounts.spells)}}full{{/if}}">
+        {{chosenClassSpellsCount}} / {{spellCounts.spells}}
+      </span>
+    </div>
+    <div class="spell-grid">
+      {{#each availableClassSpells}}
+      <div class="spell-card{{#if this.chosen}} selected{{/if}}{{#if this.disabled}} disabled{{/if}}{{#if this.alreadyOwned}} owned{{/if}}"
+           data-action="toggleSpell" data-docid="{{this._id}}" data-packid="{{this.packId}}"
+           data-name="{{this.name}}" data-img="{{this.img}}" data-spelltype="class">
+        <img src="{{this.img}}">
+        <div class="spell-info">
+          <span class="spell-name">{{this.name}}</span>
+          <div class="spell-meta">
+            {{#if (gt this.level 0)}}<span class="spell-level-badge">Niv. {{this.level}}</span>{{/if}}
+            {{#if this.alreadyOwned}}<span class="spell-owned-badge">Ya poseído</span>{{/if}}
+          </div>
+        </div>
+        <button class="spell-preview-btn" data-action="previewSpell" data-uuid="{{this.uuid}}" title="Ver descripción">
+          <i class="fas fa-book-open"></i>
+        </button>
+      </div>
+      {{/each}}
+    </div>
+  </div>
   {{/if}}
 
-  {{!-- PASO 15 — Idiomas --}}
-  {{#if (eq step 15)}}
+  {{!-- Conjuros de feats (ej: Magic Initiate del trasfondo) --}}
+  {{#each featSpellSections}}
+  <div class="spell-section feat-spell-section">
+    <div class="spell-section-header">
+      <h3>{{this.name}}</h3>
+      <span class="wizard-muted spell-feat-hint">{{this.cantripsNeeded}} cantrips + {{this.spellsNeeded}} conjuro niv.{{this.maxLevel}}</span>
+    </div>
+
+    {{#if this.classOptions.length}}
+    <div class="feat-class-picker">
+      <p class="feat-class-label">Elegí la lista de conjuros:</p>
+      <div class="feat-class-options">
+        {{#each this.classOptions}}
+        <button class="feat-class-btn{{#if (eq ../selectedClassName this.name)}} selected{{/if}}"
+                data-action="selectFeatSpellClass"
+                data-featuuid="{{../uuid}}"
+                data-classname="{{this.name}}"
+                data-listpageuuid="{{this.listPageUuid}}">
+          {{this.name}}
+        </button>
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+
+    {{#if this.needsAbility}}
+    <div class="feat-ability-picker">
+      <p class="feat-class-label">Aptitud mágica para este dote:</p>
+      <div class="feat-class-options">
+        {{#each this.abilityOptions}}
+        <button class="feat-class-btn{{#if this.selected}} selected{{/if}}"
+                data-action="selectFeatSpellAbility"
+                data-featuuid="{{../uuid}}"
+                data-ability="{{this.key}}">
+          {{this.label}}
+        </button>
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+
+    {{#if this.showSpells}}
+
+    {{#if this.cantripsNeeded}}
+    <div class="spell-subsection">
+      <div class="spell-subsection-header">
+        <span>Cantrips</span>
+        <span class="spell-counter {{#if (gte this.chosenCantripsCount this.cantripsNeeded)}}full{{/if}}">
+          {{this.chosenCantripsCount}} / {{this.cantripsNeeded}}
+        </span>
+      </div>
+      <div class="spell-grid">
+        {{#each this.availableCantrips}}
+        <div class="spell-card{{#if this.chosen}} selected{{/if}}{{#if this.disabled}} disabled{{/if}}{{#if this.alreadyOwned}} owned{{/if}}"
+             data-action="toggleFeatSpell" data-docid="{{this._id}}" data-packid="{{this.packId}}"
+             data-name="{{this.name}}" data-img="{{this.img}}" data-spelltype="cantrip"
+             data-featuuid="{{../uuid}}">
+          <img src="{{this.img}}">
+          <div class="spell-info">
+            <span class="spell-name">{{this.name}}</span>
+            {{#if this.alreadyOwned}}<span class="spell-owned-badge">Ya poseído</span>{{/if}}
+          </div>
+          <button class="spell-preview-btn" data-action="previewSpell" data-uuid="{{this.uuid}}" title="Ver descripción">
+            <i class="fas fa-book-open"></i>
+          </button>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+
+    {{#if this.spellsNeeded}}
+    <div class="spell-subsection">
+      <div class="spell-subsection-header">
+        <span>Conjuros (máx. nivel {{this.maxLevel}})</span>
+        <span class="spell-counter {{#if (gte this.chosenSpellsCount this.spellsNeeded)}}full{{/if}}">
+          {{this.chosenSpellsCount}} / {{this.spellsNeeded}}
+        </span>
+      </div>
+      <div class="spell-grid">
+        {{#each this.availableSpells}}
+        <div class="spell-card{{#if this.chosen}} selected{{/if}}{{#if this.disabled}} disabled{{/if}}{{#if this.alreadyOwned}} owned{{/if}}"
+             data-action="toggleFeatSpell" data-docid="{{this._id}}" data-packid="{{this.packId}}"
+             data-name="{{this.name}}" data-img="{{this.img}}" data-spelltype="feat"
+             data-featuuid="{{../uuid}}">
+          <img src="{{this.img}}">
+          <div class="spell-info">
+            <span class="spell-name">{{this.name}}</span>
+            <div class="spell-meta">
+              {{#if (gt this.level 0)}}<span class="spell-level-badge">Niv. {{this.level}}</span>{{/if}}
+              {{#if this.alreadyOwned}}<span class="spell-owned-badge">Ya poseído</span>{{/if}}
+            </div>
+          </div>
+          <button class="spell-preview-btn" data-action="previewSpell" data-uuid="{{this.uuid}}" title="Ver descripción">
+            <i class="fas fa-book-open"></i>
+          </button>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+
+    {{else}}
+    <p class="wizard-muted" style="padding:8px 0">Elegí una lista de conjuros para ver las opciones disponibles.</p>
+    {{/if}}
+  </div>
+  {{/each}}
+  {{/if}}
+
+  {{!-- PASO 16 — Historia --}}
+  {{#if (eq step 16)}}
+  <h2 class="wizard-step-title">Pasado y Presente</h2>
+  <p class="wizard-step-subtitle">Definí la historia de tu personaje respondiendo estas breves preguntas.</p>
+
+  <div class="history-grid">
+    <div class="history-item">
+      <label>Crianza</label>
+      <p class="wizard-muted">¿Cómo fue tu infancia? ¿Quién te crió?</p>
+      <textarea name="upbringing" class="history-input" placeholder="Ej: Me crié en las calles de Waterdeep...">{{state.history.upbringing}}</textarea>
+    </div>
+    <div class="history-item">
+      <label>Amigos y Familia</label>
+      <p class="wizard-muted">¿Tenés aliados, parientes o algún mentor importante?</p>
+      <textarea name="friends" class="history-input" placeholder="Ej: Mi hermano mayor me enseñó a luchar...">{{state.history.friends}}</textarea>
+    </div>
+    <div class="history-item">
+      <label>Motivación</label>
+      <p class="wizard-muted">¿Qué te impulsó a salir de aventuras?</p>
+      <textarea name="motivation" class="history-input" placeholder="Ej: Busco recuperar el honor de mi familia...">{{state.history.motivation}}</textarea>
+    </div>
+    <div class="history-item">
+      <label>Organizaciones</label>
+      <p class="wizard-muted">¿Pertenecés a alguna facción, gremio o grupo religioso?</p>
+      <textarea name="organizations" class="history-input" placeholder="Ej: Formo parte de los Harper...">{{state.history.organizations}}</textarea>
+    </div>
+  </div>
+  {{/if}}
+
+  {{!-- PASO 17 — Idiomas --}}
+  {{#if (eq step 17)}}
   <h2 class="wizard-step-title">Idiomas</h2>
   <p class="wizard-step-subtitle">Tu personaje conoce Común y posiblemente otros idiomas por su trasfondo o especie.</p>
+
   <div class="language-grid">
     {{#each allLanguages}}
     <div class="language-card{{#if this.chosen}} selected{{/if}}" data-action="toggleLanguage" data-langkey="{{this.key}}">
@@ -270,31 +880,76 @@
     </div>
     {{/each}}
   </div>
+  <p class="wizard-info-box" style="margin-top:16px">
+    <i class="fas fa-info-circle"></i>
+    Normalmente conocés Común y 1 o 2 idiomas extra. Verificá los rasgos de tu especie y trasfondo.
+  </p>
   {{/if}}
 
-  {{!-- PASO 16 — Personalidad y Aspecto --}}
-  {{#if (eq step 16)}}
+  {{!-- PASO 18 — Personalidad y Aspecto --}}
+  {{#if (eq step 18)}}
   <h2 class="wizard-step-title">Personalidad y Aspecto</h2>
+  <p class="wizard-step-subtitle">Definí los rasgos físicos y la forma de ser de tu personaje.</p>
+  
   <div class="form-grid">
-    <input type="text" name="eyes" placeholder="Ojos" data-action="updateAppearance" value="{{state.appearance.eyes}}">
-    <input type="text" name="hair" placeholder="Cabello" data-action="updateAppearance" value="{{state.appearance.hair}}">
-    <select name="alignment" data-action="updatePersonality" value="{{state.alignment}}">
-      <option value="lg">Legal Bueno</option>
-      <option value="ng">Neutral Bueno</option>
-      <option value="cg">Caótico Bueno</option>
-      <option value="ln">Legal Neutral</option>
-      <option value="n">Neutral</option>
-      <option value="cn">Caótico Neutral</option>
-      <option value="le">Legal Malvado</option>
-      <option value="ne">Neutral Malvado</option>
-      <option value="ce">Caótico Malvado</option>
-    </select>
+    <div class="form-field">
+      <label>Ojos</label>
+      <input type="text" name="eyes" placeholder="Ej: Verdes" data-action="updateAppearance" value="{{state.appearance.eyes}}">
+    </div>
+    <div class="form-field">
+      <label>Cabello</label>
+      <input type="text" name="hair" placeholder="Ej: Largo y negro" data-action="updateAppearance" value="{{state.appearance.hair}}">
+    </div>
+    <div class="form-field">
+      <label>Piel</label>
+      <input type="text" name="skin" placeholder="Ej: Pálida" data-action="updateAppearance" value="{{state.appearance.skin}}">
+    </div>
+    <div class="form-field">
+      <label>Altura</label>
+      <input type="text" name="height" placeholder="Ej: 1.80m" data-action="updateAppearance" value="{{state.appearance.height}}">
+    </div>
+    <div class="form-field">
+      <label>Peso</label>
+      <input type="text" name="weight" placeholder="Ej: 75kg" data-action="updateAppearance" value="{{state.appearance.weight}}">
+    </div>
+    <div class="form-field">
+      <label>Alineamiento</label>
+      <select name="alignment" data-action="updatePersonality">
+        <option value="lg" {{#if (eq state.alignment 'lg')}}selected{{/if}}>Legal Bueno</option>
+        <option value="ng" {{#if (eq state.alignment 'ng')}}selected{{/if}}>Neutral Bueno</option>
+        <option value="cg" {{#if (eq state.alignment 'cg')}}selected{{/if}}>Caótico Bueno</option>
+        <option value="ln" {{#if (eq state.alignment 'ln')}}selected{{/if}}>Legal Neutral</option>
+        <option value="n" {{#if (eq state.alignment 'n')}}selected{{/if}}>Neutral</option>
+        <option value="cn" {{#if (eq state.alignment 'cn')}}selected{{/if}}>Caótico Neutral</option>
+        <option value="le" {{#if (eq state.alignment 'le')}}selected{{/if}}>Legal Malvado</option>
+        <option value="ne" {{#if (eq state.alignment 'ne')}}selected{{/if}}>Neutral Malvado</option>
+        <option value="ce" {{#if (eq state.alignment 'ce')}}selected{{/if}}>Caótico Malvado</option>
+      </select>
+    </div>
   </div>
-  <textarea name="traits" placeholder="Rasgos de Personalidad" data-action="updatePersonality">{{state.personality.traits}}</textarea>
+
+  <div class="personality-grid">
+    <div class="history-item">
+      <label>Rasgos de Personalidad</label>
+      <textarea name="traits" placeholder="Ej: Soy muy paciente..." data-action="updatePersonality">{{state.personality.traits}}</textarea>
+    </div>
+    <div class="history-item">
+      <label>Ideales</label>
+      <textarea name="ideals" placeholder="Ej: La justicia es lo más importante..." data-action="updatePersonality">{{state.personality.ideals}}</textarea>
+    </div>
+    <div class="history-item">
+      <label>Vínculos</label>
+      <textarea name="bonds" placeholder="Ej: Protejo a mi aldea a toda costa..." data-action="updatePersonality">{{state.personality.bonds}}</textarea>
+    </div>
+    <div class="history-item">
+      <label>Defectos</label>
+      <textarea name="flaws" placeholder="Ej: No puedo resistirme a un buen desafío..." data-action="updatePersonality">{{state.personality.flaws}}</textarea>
+    </div>
+  </div>
   {{/if}}
 
-  {{!-- PASO 17 — Identidad --}}
-  {{#if (eq step 17)}}
+  {{!-- PASO 19 — Identidad --}}
+  {{#if (eq step 19)}}
   <h2 class="wizard-step-title">Tu Identidad</h2>
   <div class="identity-panel">
     <div class="avatar-picker" data-action="pickActorImg">
@@ -306,8 +961,8 @@
   </div>
   {{/if}}
 
-  {{!-- PASO 18 — Resumen --}}
-  {{#if (eq step 18)}}
+  {{!-- PASO 20 — Resumen --}}
+  {{#if (eq step 20)}}
   <h2 class="wizard-step-title">Resumen Final</h2>
   <div class="summary-box">
     <strong>{{state.identity.name}}</strong>, {{state.class.name}} de nivel {{state.level}}.
@@ -320,7 +975,7 @@
 {{!-- ── Navegación footer ── --}}
 <div class="wizard-footer">
   <button type="button" data-action="prevStep"{{#unless canGoPrev}} disabled{{/unless}}><i class="fas fa-chevron-left"></i> Anterior</button>
-  <span class="step-indicator"><strong>{{stepLabel}}</strong> &mdash; {{step}} / {{totalSteps}}</span>
+  <span class="step-indicator"><strong>{{stepLabel}}</strong> &mdash; {{effectiveStep}} / {{effectiveTotalSteps}}</span>
   {{#unless isLastStep}}
   <button type="button" data-action="nextStep"{{#unless canGoNext}} disabled{{/unless}}>Siguiente <i class="fas fa-chevron-right"></i></button>
   {{else}}<span></span>{{/unless}}

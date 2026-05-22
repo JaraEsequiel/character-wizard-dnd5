@@ -205,6 +205,32 @@
   margin-top: 4px;
 }
 
+/* ── Elecciones de características de clase (paso 2) ── */
+.class-item-choice-section {
+  margin-top: 1.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.class-level-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.class-level-inline input[type="number"] {
+  width: 64px;
+  font-size: 1.1rem;
+  text-align: center;
+  padding: 4px 6px;
+  border: 1px solid var(--dnd5e-color-gold, #b0913a);
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--color-text-light-primary, #f0ead6);
+}
+.class-level-inline .level-max {
+  font-size: 0.85rem;
+  color: var(--color-text-light-6, #888);
+}
+
 /* ── Tabla de rasgos de clase ── */
 .class-traits-grid {
   display: flex;
@@ -635,6 +661,28 @@
   margin-top: 6px;
 }
 
+.expertise-section,
+.weapon-mastery-section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.expertise-section h3,
+.weapon-mastery-section h3 {
+  margin-bottom: 6px;
+}
+
+.expertise-tags,
+.weapon-mastery-section .skill-choice-tags {
+  margin-top: 10px;
+}
+
+.wizard-hint-arrow {
+  margin-top: 6px;
+  font-style: italic;
+}
+
 .skill-choice-tag {
   padding: 4px 12px;
   border-radius: 14px;
@@ -662,6 +710,13 @@
 .skill-choice-tag.disabled {
   opacity: 0.35;
   cursor: not-allowed;
+}
+
+.skill-choice-tag.owned {
+  opacity: 0.55;
+  cursor: not-allowed;
+  border-color: var(--color-border-light-tertiary, #555);
+  color: var(--color-text-light-6, #888);
 }
 
 .choice-counter {
@@ -875,6 +930,115 @@
   opacity: 1;
 }
 
+/* ── Opt-in tienda (Paso 7) ── */
+.shop-opt-in {
+  margin-top: 1.4rem;
+  padding: 0.9rem 1.2rem;
+  background: rgba(30, 80, 50, 0.18);
+  border: 1px solid rgba(80, 180, 100, 0.35);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.shop-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text-light-primary, #f0ead6);
+  user-select: none;
+}
+
+.shop-toggle input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #50c878;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.shop-toggle .fa-store-alt {
+  color: #50c878;
+  font-size: 0.95rem;
+}
+
+/* ── Equipo Extra (Bagatela) ── */
+.trinket-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+}
+
+.trinket-icon {
+  font-size: 2rem;
+  color: #b07ae8;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.trinket-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+  margin-bottom: 2px;
+}
+
+.trinket-name {
+  font-size: 0.95rem;
+  color: var(--color-text-light-primary, #f0ead6);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.wizard-btn-roll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(100,50,120,0.4) 0%, rgba(120,60,160,0.5) 100%);
+  border: 2px solid #7050a0;
+  border-radius: 8px;
+  color: #c8a8f0;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: background 0.15s, transform 0.1s, border-color 0.15s;
+}
+
+.wizard-btn-roll:hover {
+  background: linear-gradient(135deg, rgba(100,50,120,0.6) 0%, rgba(120,60,160,0.7) 100%);
+  border-color: #9070c0;
+  transform: translateY(-1px);
+}
+
+.wizard-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: rgba(100,50,120,0.18);
+  border: 1px solid #7050a0;
+  border-radius: 6px;
+  color: #b090e0;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.wizard-btn-secondary:hover {
+  background: rgba(100,50,120,0.32);
+  border-color: #9070c0;
+}
+
 /* Trinket */
 .trinket-result {
   display: flex;
@@ -994,6 +1158,70 @@
   outline: none;
 }
 
+/* ── Progresión ── */
+.advancement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.advancement-item {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.adv-title {
+  font-weight: 700;
+  color: var(--dnd5e-color-gold, #b0913a);
+  margin-bottom: 4px;
+  font-size: 1em;
+}
+
+.adv-summary {
+  font-size: 0.88em;
+  color: var(--color-text-light-secondary, #b5b3a4);
+  line-height: 1.4;
+}
+
+/* ── Formulario Personalidad/Aspecto ── */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-field label {
+  font-size: 0.75em;
+  text-transform: uppercase;
+  color: var(--color-text-light-secondary, #b5b3a4);
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field select {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  border-radius: 5px;
+  color: var(--color-text-light-primary, #f0ead6);
+  padding: 6px 10px;
+  font-size: 0.9em;
+}
+
+.personality-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
 /* ── Paso 11: Idiomas ── */
 .language-grid {
   display: grid;
@@ -1033,6 +1261,11 @@
   font-size: 0.75em;
   color: #7dcf7d;
   opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.language-card.selected .check-icon {
+  opacity: 1;
 }
 
 /* ── Paso 4: Progresión ── */
@@ -1120,10 +1353,69 @@
 .derived-card .lab { font-size: 0.8em; text-transform: uppercase; color: var(--dnd5e-color-gold, #b0913a); }
 
 /* ── Paso 13: Conjuros ── */
+.spell-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.spell-filter-row label { white-space: nowrap; }
+.spell-pack-select { flex: 1; min-width: 120px; max-width: 260px; }
+.spell-search-input {
+  flex: 1;
+  min-width: 120px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  background: rgba(0,0,0,0.25);
+  color: inherit;
+  font-size: 0.85em;
+}
+.spell-search-input:focus { outline: 1px solid var(--dnd5e-color-gold, #b0913a); }
+
+.spell-info-text {
+  font-size: 0.85em;
+  color: var(--color-text-light-secondary, #aaa);
+  background: rgba(0,0,0,0.2);
+  border-left: 3px solid var(--dnd5e-color-gold, #b0913a);
+  padding: 8px 12px;
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.spell-section { margin-bottom: 20px; }
+.spell-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-border-light-tertiary, #555);
+}
+.spell-section-header h3 {
+  margin: 0;
+  font-size: 0.95em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-light-heading, #ccc);
+}
+.spell-counter {
+  font-size: 0.85em;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  color: var(--color-text-light-secondary, #aaa);
+}
+.spell-counter.full {
+  border-color: var(--dnd5e-color-gold, #b0913a);
+  color: var(--dnd5e-color-gold, #b0913a);
+}
 .spell-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  gap: 8px;
 }
 .spell-card {
   display: flex;
@@ -1134,9 +1426,85 @@
   border: 1px solid var(--color-border-light-tertiary, #555);
   border-radius: 6px;
   cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
 }
-.spell-card img { width: 32px; height: 32px; border-radius: 4px; }
+.spell-card img { width: 32px; height: 32px; border-radius: 4px; flex-shrink: 0; }
 .spell-card.selected { border-color: var(--dnd5e-color-gold, #b0913a); background: rgba(176, 145, 58, 0.15); }
+.spell-card.disabled { opacity: 0.4; cursor: default; pointer-events: none; }
+.spell-card.owned { opacity: 0.5; cursor: default; pointer-events: none; border-style: dashed; }
+.spell-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.spell-name { font-size: 0.85em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.spell-meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.spell-level-badge {
+  font-size: 0.72em;
+  color: var(--color-text-light-secondary, #888);
+  letter-spacing: 0.03em;
+}
+.spell-owned-badge {
+  font-size: 0.68em;
+  color: var(--dnd5e-color-gold, #b0913a);
+  font-style: italic;
+}
+.spell-preview-btn {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: var(--color-text-light-secondary, #888);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-size: 0.8em;
+  line-height: 1;
+  transition: color 0.15s;
+}
+.spell-preview-btn:hover { color: var(--dnd5e-color-gold, #b0913a); }
+
+/* Class picker para feats de conjuros (Magic Initiate) */
+.feat-class-picker { margin-bottom: 14px; }
+.feat-class-label { font-size: 0.85em; opacity: 0.75; margin-bottom: 6px; }
+.feat-class-options { display: flex; gap: 8px; flex-wrap: wrap; }
+.feat-class-btn {
+  padding: 6px 18px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border-light-tertiary, #555);
+  background: rgba(255,255,255,0.05);
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: all 0.15s;
+}
+.feat-class-btn:hover { background: rgba(255,255,255,0.1); }
+.feat-class-btn.selected {
+  background: var(--dnd5e-color-gold, #b0913a);
+  color: #1a1a1a;
+  border-color: var(--dnd5e-color-gold, #b0913a);
+  font-weight: bold;
+}
+
+/* Sección de feat spells (Magic Initiate, etc.) */
+.feat-spell-section {
+  border-top: 2px solid var(--dnd5e-color-gold, #b0913a);
+  margin-top: 20px;
+  padding-top: 4px;
+}
+.spell-feat-hint {
+  font-size: 0.78em;
+  opacity: 0.7;
+  font-style: italic;
+}
+.spell-subsection {
+  margin-top: 10px;
+}
+.spell-subsection-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.9em;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 8px;
+}
 
 /* ── Paso 15/16: Identidad y Forma ── */
 .form-grid {
@@ -1177,3 +1545,181 @@
   margin-bottom: 20px;
 }
 
+/* ── Detalles del Trasfondo ── */
+.bg-detail-hero {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-bottom: 1.2rem;
+}
+.bg-detail-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid var(--color-border-light-tertiary, #555);
+  flex-shrink: 0;
+}
+.bg-detail-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.bg-detail-info .wizard-step-title {
+  margin: 0 0 0.2rem;
+}
+.bg-detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.bg-detail-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-light-6, #888);
+}
+.bg-detail-label i { margin-right: 4px; }
+.bg-detail-value {
+  font-size: 0.88rem;
+  color: var(--color-text-light-primary, #ccc);
+}
+.bg-detail-description {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--color-text-light-secondary, #aaa);
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+.bg-detail-description p { margin: 0 0 0.6em; }
+
+/* ── Equipo de Clase A/B ── */
+.equipment-ab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-top: 0.5rem;
+}
+.equipment-ab-card {
+  background: rgba(255,255,255,0.04);
+  border: 2px solid var(--color-border-light-tertiary, #444);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.equipment-ab-card:hover {
+  border-color: var(--color-border-light-highlight, #888);
+  background: rgba(255,255,255,0.07);
+}
+.equipment-ab-card.selected {
+  border-color: var(--dnd5e-color-gold, #c9a227);
+  background: rgba(201,162,39,0.08);
+}
+.ab-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--dnd5e-color-gold, #c9a227);
+  margin-bottom: 0.6rem;
+}
+.ab-item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.ab-item-list li {
+  font-size: 0.85rem;
+  color: var(--color-text-light-primary, #ddd);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.ab-item-list li i {
+  font-size: 0.75rem;
+  color: var(--color-text-light-6, #888);
+  width: 12px;
+  flex-shrink: 0;
+}
+
+/* ── Rasgos de Especie (paso 10) ── */
+.species-trait-section {
+  margin-bottom: 1.2rem;
+}
+.species-trait-heading {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-light-6, #888);
+  margin: 0 0 0.5rem;
+}
+.species-trait-heading i { margin-right: 5px; }
+
+.granted-items-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.granted-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--color-bg-option, rgba(255,255,255,0.04));
+  border: 1px solid var(--color-border-light-tertiary, #444);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+.granted-item-img {
+  width: 20px;
+  height: 20px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.granted-item-name {
+  font-size: 0.82rem;
+  color: var(--color-text-light-primary, #ccc);
+}
+
+.wizard-card.owned {
+  opacity: 0.55;
+  cursor: not-allowed;
+  border-color: var(--color-border-light-tertiary, #555);
+}
+.card-owned-badge {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-light-6, #888);
+  background: rgba(0,0,0,0.45);
+  border-radius: 3px;
+  padding: 1px 4px;
+  margin-top: 2px;
+  display: block;
+  text-align: center;
+}
+
+
+.feat-trait-choices {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: rgba(0,0,0,0.15);
+  border-radius: 6px;
+  border-left: 3px solid var(--color-border-highlight, #7b5e3a);
+}
+
+.trait-choice-group { margin-top: 8px; }
+.trait-choice-group:first-of-type { margin-top: 4px; }
+.trait-choice-group-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-dark-secondary, #aaa);
+  margin-bottom: 4px;
+}
