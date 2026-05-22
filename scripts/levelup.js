@@ -136,6 +136,36 @@ export class LevelUpWizardApp extends HandlebarsApplicationMixin(ApplicationV2) 
       ic.poolItems.filter(p => ic.chosen.includes(p.uuid)).map(p => p.name)
     );
 
+    // Enrich traitChoices
+    const enrichedTraitChoices = s.classAdvancements.traitChoices.map(tc => {
+      const full = tc.chosen.length >= tc.count;
+      const options = tc.options.map(opt => {
+        const chosen = tc.chosen.includes(opt.key);
+        const alreadyOwned = this.actor.system.skills?.[opt.key]?.value >= 1;
+        return { 
+          ...opt, 
+          chosen, 
+          alreadyOwned, 
+          disabled: alreadyOwned || (full && !chosen) 
+        };
+      });
+      return { ...tc, full, options };
+    });
+
+    // Enrich itemChoices
+    const enrichedItemChoices = s.classAdvancements.itemChoices.map(ic => {
+      const full = ic.chosen.length >= ic.count;
+      const poolItems = ic.poolItems.map(p => {
+        const chosen = ic.chosen.includes(p.uuid);
+        return { 
+          ...p, 
+          chosen, 
+          disabled: p.alreadyOwned || (full && !chosen) 
+        };
+      });
+      return { ...ic, full, poolItems };
+    });
+
     return {
       step: s.step,
       totalSteps: s.totalSteps,
@@ -144,7 +174,14 @@ export class LevelUpWizardApp extends HandlebarsApplicationMixin(ApplicationV2) 
       canGoPrev: s.step > 1,
       canGoNext: this._canAdvanceStep(),
       isLastStep: s.step === s.totalSteps,
-      state: s,
+      state: {
+        ...s,
+        classAdvancements: {
+          ...s.classAdvancements,
+          traitChoices: enrichedTraitChoices,
+          itemChoices: enrichedItemChoices
+        }
+      },
       hasAnyChoices,
       expertiseData,
       availableSpells: this._filterAndMarkSpells(),
@@ -195,12 +232,28 @@ export class LevelUpWizardApp extends HandlebarsApplicationMixin(ApplicationV2) 
 
     const syncDoc = uuid => (typeof fromUuidSync === "function" ? fromUuidSync(uuid) : null);
 
-    // Filtrar advancements del nuevo nivel
+    // Filtrar advancements del nuevo nivel o que tengan decisiones configuradas para este nivel
     for (const adv of advancements) {
-      const advLvl = adv.level ?? 1;
-      if (advLvl !== s.newLevel) continue;
-
       const cfg = adv.configuration ?? {};
+      let isRelevant = false;
+      let count = 1;
+
+      if (adv.type === "ItemChoice") {
+        const levelChoices = cfg.choices ?? {};
+        if (levelChoices[s.newLevel] !== undefined) {
+          isRelevant = true;
+          count = levelChoices[s.newLevel].count ?? 1;
+        } else if (adv.level === s.newLevel) {
+          isRelevant = true;
+          count = Object.values(levelChoices)[0]?.count ?? 1;
+        }
+      } else {
+        if ((adv.level ?? 1) === s.newLevel) {
+          isRelevant = true;
+        }
+      }
+
+      if (!isRelevant) continue;
 
       if (adv.type === "ItemGrant") {
         // Rasgos automáticos
@@ -241,15 +294,18 @@ export class LevelUpWizardApp extends HandlebarsApplicationMixin(ApplicationV2) 
         }
       } else if (adv.type === "ItemChoice") {
         // Elecciones como Invocaciones del Warlock
-        const levelChoices = cfg.choices ?? {};
-        const count = (Object.values(levelChoices)[0]?.count ?? 1);
         const poolUuids = (cfg.pool ?? []).map(p => (typeof p === "string" ? p : p?.uuid)).filter(Boolean);
         if (count > 0 && poolUuids.length > 0) {
           const poolItems = await Promise.all(poolUuids.map(async uuid => {
             try {
               const poolDoc = await fromUuid(uuid);
               const rawDesc = poolDoc?.system?.description?.value ?? "";
-              const description = rawDesc.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().substring(0, 280);
+              const description = rawDesc
+                .replace(/<[^>]*>/g, " ")
+                .replace(/@UUID\[[^\]]*\]\{([^}]*)\}/g, "$1")
+                .replace(/@\w+\[[^\]]*\]/g, "")
+                .replace(/\[\[[^\]]*\]\]/g, "")
+                .replace(/\s+/g, " ").trim().substring(0, 280);
               
               // Marcar si el actor ya tiene este feature en su inventario para no duplicar
               const alreadyOwned = this.actor.items.some(i => i.name.toLowerCase() === poolDoc?.name?.toLowerCase());
@@ -265,13 +321,20 @@ export class LevelUpWizardApp extends HandlebarsApplicationMixin(ApplicationV2) 
               return { uuid, name: uuid.split(".").pop(), img: "icons/svg/book.svg", description: "", alreadyOwned: false };
             }
           }));
-          s.classAdvancements.itemChoices.push({ 
-            advancementId: adv._id, 
-            count, 
-            poolItems, 
-            chosen: [],
-            title: adv.title || "Características Elegibles" 
-          });
+          
+          // Ajustar la cantidad de opciones según las que ya tiene el actor
+          const ownedCount = poolItems.filter(p => p.alreadyOwned).length;
+          const adjustedCount = Math.max(0, count - ownedCount);
+
+          if (adjustedCount > 0) {
+            s.classAdvancements.itemChoices.push({ 
+              advancementId: adv._id, 
+              count: adjustedCount, 
+              poolItems, 
+              chosen: [],
+              title: adv.title || "Características Elegibles" 
+            });
+          }
         }
       }
     }
