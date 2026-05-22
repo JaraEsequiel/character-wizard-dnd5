@@ -1,4 +1,5 @@
 import { WizardApp } from "./wizard.js";
+import { LevelUpWizardApp } from "./levelup.js";
 
 // ── Configuración ─────────────────────────────────────────────────────────────
 
@@ -28,6 +29,20 @@ function injectButton(root) {
   btn.addEventListener("click", () => new WizardApp().render({ force: true }));
   actions.prepend(btn);
 }
+
+Hooks.on("getActorSheetHeaderButtons", (sheet, buttons) => {
+  const actor = sheet.actor;
+  if (!actor || actor.type !== "character") return;
+  if (!actor.isOwner) return;
+  const classItem = actor.items.find(i => i.type === "class");
+  if (!classItem) return;
+  buttons.unshift({
+    label: "Subir de Nivel",
+    class: "character-wizard-levelup-btn",
+    icon: "fas fa-arrow-up",
+    onclick: () => new LevelUpWizardApp(actor).render({ force: true })
+  });
+});
 
 Hooks.once("ready", async () => {
   const existing = document.querySelector("#actors .header-actions");
