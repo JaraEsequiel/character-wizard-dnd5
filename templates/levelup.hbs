@@ -87,6 +87,34 @@
     <h2 class="wizard-step-title">Rasgos del Nivel {{state.newLevel}}</h2>
     <p class="wizard-step-subtitle">Estas son las nuevas características, competencias y conjuros que desbloqueás.</p>
 
+    <!-- Subsección 0: Selección de Subclase (si se requiere) -->
+    {{#if state.subclassChoice.needed}}
+    <div class="species-trait-section levelup-subclass-section">
+      <h3 class="species-trait-heading">
+        <i class="fas fa-crown"></i> Elegí tu Subclase
+        {{#if state.subclassChoice.chosen}}
+        <span class="wizard-counter full">1 / 1</span>
+        {{else}}
+        <span class="wizard-counter">0 / 1</span>
+        {{/if}}
+      </h3>
+      <p class="wizard-muted">Tu clase requiere que elijas una especialización/subclase a este nivel. Seleccioná una de las opciones disponibles:</p>
+      
+      <div class="subclass-card-grid">
+        {{#each state.subclassChoice.options}}
+        <div class="subclass-card{{#if (eq ../state.subclassChoice.chosen this.uuid)}} selected{{/if}}"
+             data-action="pickSubclass" data-uuid="{{this.uuid}}">
+          <img src="{{this.img}}" alt="{{this.name}}" class="subclass-card-img">
+          <div class="subclass-card-info">
+            <h4 class="subclass-card-title">{{this.name}}</h4>
+            <p class="subclass-card-desc" data-tooltip="{{this.description}}">{{this.description}}</p>
+          </div>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+
     <!-- Subsección A: Rasgos Fijos / Flat Grants -->
     {{#if state.classAdvancements.grantedItems.length}}
     <div class="species-trait-section levelup-granted-section">
@@ -239,6 +267,17 @@
             <span class="wizard-muted block-hint">Método: {{#if (eq state.hpMode 'average')}}Promedio (+{{state.hpResultAverage}} PG){{else}}Tirada interactiva (+{{state.hpResultRoll}} PG){{/if}}</span>
           </div>
         </li>
+
+        <!-- Subclase -->
+        {{#if hasChosenSubclass}}
+        <li class="summary-detail-item">
+          <i class="fas fa-crown text-warning"></i>
+          <div>
+            <strong>Subclase elegida:</strong>
+            <span class="summary-subclass">{{chosenSubclassName}}</span>
+          </div>
+        </li>
+        {{/if}}
 
         <!-- Rasgos Planos -->
         {{#if state.classAdvancements.grantedItems.length}}
