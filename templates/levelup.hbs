@@ -1,0 +1,378 @@
+{{!-- modules/character-wizard/templates/levelup.hbs --}}
+<div class="wizard-shell">
+
+  {{!-- ── Barra de progreso ── --}}
+  <div class="wizard-progress">
+    {{#each progressDots}}
+    <div class="step-dot{{#if this.active}} active{{else}}{{#if this.done}} done{{/if}}{{/if}}"
+         title="{{this.title}}"></div>
+    {{/each}}
+  </div>
+
+  {{!-- ── Cuerpo de la aplicación ── --}}
+  <div class="wizard-body">
+
+    {{!-- PASO 1 — Puntos de Golpe --}}
+    {{#if (eq step 1)}}
+    <div class="bg-detail-hero">
+      <img src="{{state.actorImg}}" alt="{{state.actorName}}" class="bg-detail-img">
+      <div class="bg-detail-info">
+        <h2 class="wizard-step-title">Subida de Nivel: {{state.actorName}}</h2>
+        <p class="wizard-step-subtitle">Tu personaje subirá de nivel <strong>{{state.currentLevel}}</strong> a <strong>{{state.newLevel}}</strong> en la clase <strong>{{state.className}}</strong>.</p>
+        
+        <div class="bg-detail-row">
+          <span class="bg-detail-label"><i class="fas fa-heart"></i> PG Actuales</span>
+          <span class="bg-detail-value">{{state.currentMaxHP}} PG</span>
+        </div>
+        <div class="bg-detail-row">
+          <span class="bg-detail-label"><i class="fas fa-dice"></i> Dado de Golpe</span>
+          <span class="bg-detail-value">1d{{state.hitDie}}</span>
+        </div>
+        <div class="bg-detail-row">
+          <span class="bg-detail-label"><i class="fas fa-plus"></i> Modificador Con</span>
+          <span class="bg-detail-value">{{#if (gte state.conMod 0)}}+{{/if}}{{state.conMod}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hp-selection-section">
+      <h3 class="species-trait-heading"><i class="fas fa-heart-pulse"></i> Elegí el método para Puntos de Golpe</h3>
+      
+      <div class="equipment-ab-grid hp-mode-grid">
+        <!-- OPCIÓN A: Promedio (Average) -->
+        <div class="equipment-ab-card hp-card{{#if (eq state.hpMode 'average')}} selected{{/if}}"
+             data-action="setHPMode" data-mode="average">
+          <div class="ab-badge">Promedio</div>
+          <div class="hp-calculation">
+            <span class="hp-number">{{state.hpAverage}}</span>
+            <span class="hp-operator">+</span>
+            <span class="hp-number-con">{{state.conMod}} (Con)</span>
+            <span class="hp-operator">=</span>
+            <span class="hp-total">+{{state.hpResultAverage}} PG</span>
+          </div>
+          <p class="hp-card-desc">Suma el valor fijo promedio de tu dado de golpe más tu Constitución. Es seguro y confiable.</p>
+        </div>
+
+        <!-- OPCIÓN B: Tirada (Roll) -->
+        <div class="equipment-ab-card hp-card{{#if (eq state.hpMode 'roll')}} selected{{/if}}"
+             data-action="setHPMode" data-mode="roll">
+          <div class="ab-badge">Tirar Dado</div>
+          
+          {{#if state.rolledHP}}
+            <div class="hp-calculation">
+              <span class="hp-number">{{state.rolledHP}} (Dado)</span>
+              <span class="hp-operator">+</span>
+              <span class="hp-number-con">{{state.conMod}} (Con)</span>
+              <span class="hp-operator">=</span>
+              <span class="hp-total">+{{state.hpResultRoll}} PG</span>
+            </div>
+            <button type="button" class="wizard-btn-secondary" data-action="rollHP" style="margin-top: 10px">
+              <i class="fas fa-dice"></i> Volver a Tirar
+            </button>
+          {{else}}
+            <div class="hp-roll-placeholder">
+              <button type="button" class="wizard-btn-roll" data-action="rollHP">
+                <i class="fas fa-dice-d20"></i> Tirar 1d{{state.hitDie}}
+              </button>
+            </div>
+          {{/if}}
+          <p class="hp-card-desc">Tirá físicamente el dado en Foundry. El resultado se sumará a tu Constitución para determinar tu nuevo HP.</p>
+        </div>
+      </div>
+    </div>
+    {{/if}}
+
+    {{!-- PASO 2 — Rasgos y Elecciones de Clase --}}
+    {{#if (eq step 2)}}
+    <h2 class="wizard-step-title">Rasgos del Nivel {{state.newLevel}}</h2>
+    <p class="wizard-step-subtitle">Estas son las nuevas características, competencias y conjuros que desbloqueás.</p>
+
+    <!-- Subsección 0: Selección de Subclase (si se requiere) -->
+    {{#if state.subclassChoice.needed}}
+    <div class="species-trait-section levelup-subclass-section">
+      <h3 class="species-trait-heading">
+        <i class="fas fa-crown"></i> Elegí tu Subclase
+        {{#if state.subclassChoice.chosen}}
+        <span class="wizard-counter full">1 / 1</span>
+        {{else}}
+        <span class="wizard-counter">0 / 1</span>
+        {{/if}}
+      </h3>
+      <p class="wizard-muted">Tu clase requiere que elijas una especialización/subclase a este nivel. Seleccioná una de las opciones disponibles:</p>
+      
+      <div class="subclass-card-grid">
+        {{#each state.subclassChoice.options}}
+        <div class="subclass-card{{#if (eq ../state.subclassChoice.chosen this.uuid)}} selected{{/if}}"
+             data-action="pickSubclass" data-uuid="{{this.uuid}}">
+          <img src="{{this.img}}" alt="{{this.name}}" class="subclass-card-img">
+          <div class="subclass-card-info">
+            <h4 class="subclass-card-title">{{this.name}}</h4>
+            <p class="subclass-card-desc" data-tooltip="{{this.description}}">{{this.description}}</p>
+          </div>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+
+    <!-- Subsección A: Rasgos Fijos / Flat Grants -->
+    {{#if state.classAdvancements.grantedItems.length}}
+    <div class="species-trait-section levelup-granted-section">
+      <h3 class="species-trait-heading"><i class="fas fa-plus-circle"></i> Características de Clase Desbloqueadas</h3>
+      <div class="granted-items-list">
+        {{#each state.classAdvancements.grantedItems}}
+        <div class="granted-item" data-tooltip="Rasgo de nivel {{../state.newLevel}}">
+          <img src="{{this.img}}" alt="{{this.name}}" class="granted-item-img">
+          <div>
+            <div class="granted-item-name">{{this.name}}</div>
+            <span class="wizard-muted">Otorgado automáticamente</span>
+          </div>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+
+    <!-- Subsección B: Elecciones de Pericia / Expertise (ej: Bardo 2) -->
+    {{#if expertiseData}}
+    <div class="proficiency-section levelup-trait-section">
+      <h3 class="species-trait-heading">
+        <i class="fas fa-award"></i> Pericia (Expertise) 
+        <span class="wizard-counter {{#if expertiseData.full}}full{{/if}}">{{expertiseData.chosen.length}} / {{expertiseData.needed}}</span>
+      </h3>
+      <p class="wizard-muted">Elegí {{expertiseData.needed}} habilidades en las que ya seas competente para duplicar tu bonificador de competencia.</p>
+      
+      <div class="skill-choice-tags expertise-tags">
+        {{#each expertiseData.options}}
+        {{#unless this.hidden}}
+        <div class="skill-choice-tag{{#if this.chosen}} chosen{{/if}}{{#if this.disabled}} disabled{{/if}}"
+             data-action="toggleExpertise" data-skillkey="{{this.key}}">
+          {{this.label}}
+        </div>
+        {{/unless}}
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+
+    <!-- Subsección C: Elecciones de Trait Generales (ej: Scholar de Mago 2) -->
+    {{#each state.classAdvancements.traitChoices}}
+    <div class="proficiency-section levelup-trait-section">
+      <h3 class="species-trait-heading">
+        <i class="fas fa-list-ul"></i> {{this.title}} 
+        <span class="wizard-counter {{#if this.full}}full{{/if}}">{{this.chosen.length}} / {{this.count}}</span>
+      </h3>
+      <div class="skill-choice-tags">
+        {{#each this.options}}
+        <div class="skill-choice-tag{{#if this.chosen}} chosen{{/if}}{{#if this.disabled}} disabled{{/if}}{{#if this.alreadyOwned}} owned{{/if}}"
+             data-action="toggleLevelUpTrait"
+             data-advancement-id="{{../advancementId}}"
+             data-key="{{this.key}}">
+          {{this.label}}{{#if this.alreadyOwned}} ✓{{/if}}
+        </div>
+        {{/each}}
+      </div>
+    </div>
+    {{/each}}
+
+    <!-- Subsección D: Elecciones de Características/Feats en ItemChoice (ej: Invocaciones de Warlock 2) -->
+    {{#each state.classAdvancements.itemChoices}}
+    <div class="species-trait-section levelup-itemchoice-section">
+      <h3 class="species-trait-heading">
+        <i class="fas fa-hand-fist"></i> {{this.title}} 
+        <span class="wizard-counter {{#if this.full}}full{{/if}}">{{this.chosen.length}} / {{this.count}}</span>
+      </h3>
+      <div class="wizard-card-grid">
+        {{#each this.poolItems}}
+        <div class="wizard-card{{#if this.chosen}} selected{{/if}}{{#if this.disabled}} disabled{{/if}}{{#if this.alreadyOwned}} owned{{/if}}"
+             data-action="toggleLevelUpItemChoice"
+             data-advancement-id="{{../advancementId}}"
+             data-uuid="{{this.uuid}}"
+             data-tooltip="{{this.description}}">
+          <img src="{{this.img}}" alt="{{this.name}}">
+          <span class="card-name">{{this.name}}</span>
+          {{#if this.alreadyOwned}}<span class="card-owned-badge">Ya tenés</span>{{/if}}
+        </div>
+        {{/each}}
+      </div>
+    </div>
+    {{/each}}
+
+    <!-- Subsección E: Selección de Conjuros Nuevos del Nivel (Mago / Warlock) -->
+    {{#if (gt state.spellsToLearn 0)}}
+    <div class="species-trait-section levelup-spells-section">
+      <div class="spell-section-header">
+        <h3 class="species-trait-heading"><i class="fas fa-book"></i> Conjuros del Nuevo Nivel</h3>
+        <span class="spell-counter {{#if (gte state.chosenSpells.length state.spellsToLearn)}}full{{/if}}">
+          {{state.chosenSpells.length}} / {{state.spellsToLearn}}
+        </span>
+      </div>
+      <p class="wizard-muted">Elegí {{state.spellsToLearn}} nuevos conjuros de nivel 1 de tu lista de clase para agregarlos a tu ficha.</p>
+
+      <div class="wizard-filter-row spell-filter-row">
+        <label><i class="fas fa-search"></i> Buscar</label>
+        <input type="text" name="spellSearch" class="spell-search-input" placeholder="Filtrar conjuros..." value="{{state._spellSearch}}">
+      </div>
+
+      <div class="spell-grid">
+        {{#each availableSpells}}
+        <div class="spell-card{{#if this.chosen}} selected{{/if}}{{#if this.disabled}} disabled{{/if}}{{#if this.alreadyOwned}} owned{{/if}}"
+             data-action="toggleLevelUpSpell" data-docid="{{this._id}}" data-packid="{{this.packId}}"
+             data-name="{{this.name}}" data-img="{{this.img}}">
+          <img src="{{this.img}}">
+          <div class="spell-info">
+            <span class="spell-name">{{this.name}}</span>
+            {{#if this.alreadyOwned}}<span class="spell-owned-badge">Ya tenés</span>{{/if}}
+          </div>
+          <button class="spell-preview-btn" data-action="previewSpell" data-uuid="{{this.uuid}}" title="Ver descripción">
+            <i class="fas fa-book-open"></i>
+          </button>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+
+    {{!-- Si la clase no tiene ninguna elección a nivel N+1, se informa al usuario --}}
+    {{#unless hasAnyChoices}}
+    <div class="levelup-no-choices-box">
+      <i class="fas fa-info-circle info-icon"></i>
+      <p>No hay elecciones complejas para tu clase al subir al nivel {{state.newLevel}}. ¡Hacé clic en <strong>Siguiente</strong> para ver el resumen!</p>
+    </div>
+    {{/unless}}
+
+    {{/if}}
+
+    {{!-- PASO 3 — Resumen y Confirmación --}}
+    {{#if (eq step 3)}}
+    <h2 class="wizard-step-title">Resumen de Subida de Nivel</h2>
+    <p class="wizard-step-subtitle">Verificá los cambios que se aplicarán a <strong>{{state.actorName}}</strong> antes de confirmar.</p>
+
+    <div class="summary-box">
+      <div class="summary-header">
+        <img src="{{state.actorImg}}" alt="{{state.actorName}}" class="summary-avatar">
+        <div>
+          <h3>{{state.actorName}}</h3>
+          <p>{{state.className}} de Nivel {{state.currentLevel}} <i class="fas fa-arrow-right"></i> <strong>Nivel {{state.newLevel}}</strong></p>
+        </div>
+      </div>
+
+      <ul class="summary-details-list">
+        <!-- Puntos de Golpe -->
+        <li class="summary-detail-item">
+          <i class="fas fa-heart text-success"></i>
+          <div>
+            <strong>Puntos de Golpe Máximos:</strong>
+            <span>+{{state.hpResult}} PG (Total: {{state.currentMaxHP}} <i class="fas fa-arrow-right"></i> <strong>{{state.newMaxHP}}</strong>)</span>
+            <span class="wizard-muted block-hint">Método: {{#if (eq state.hpMode 'average')}}Promedio (+{{state.hpResultAverage}} PG){{else}}Tirada interactiva (+{{state.hpResultRoll}} PG){{/if}}</span>
+          </div>
+        </li>
+
+        <!-- Subclase -->
+        {{#if hasChosenSubclass}}
+        <li class="summary-detail-item">
+          <i class="fas fa-crown text-warning"></i>
+          <div>
+            <strong>Subclase elegida:</strong>
+            <span class="summary-subclass">{{chosenSubclassName}}</span>
+          </div>
+        </li>
+        {{/if}}
+
+        <!-- Rasgos Planos -->
+        {{#if state.classAdvancements.grantedItems.length}}
+        <li class="summary-detail-item">
+          <i class="fas fa-circle-plus text-primary"></i>
+          <div>
+            <strong>Características incorporadas:</strong>
+            <span>
+              {{#each state.classAdvancements.grantedItems}}
+                {{this.name}}{{#unless @last}}, {{/unless}}
+              {{/each}}
+            </span>
+          </div>
+        </li>
+        {{/if}}
+
+        <!-- Pericias / Habilidades -->
+        {{#if hasChosenExpertise}}
+        <li class="summary-detail-item">
+          <i class="fas fa-award text-warning"></i>
+          <div>
+            <strong>Nuevas pericias (Expertise):</strong>
+            <span>
+              {{#each chosenExpertiseLabels}}
+                {{this}}{{#unless @last}}, {{/unless}}
+              {{/each}}
+            </span>
+          </div>
+        </li>
+        {{/if}}
+
+        <!-- Competencias / Trait Choices -->
+        {{#if hasChosenTraits}}
+        <li class="summary-detail-item">
+          <i class="fas fa-list-check text-info"></i>
+          <div>
+            <strong>Nuevas competencias / rasgos:</strong>
+            <span>
+              {{#each chosenTraitLabels}}
+                {{this}}{{#unless @last}}, {{/unless}}
+              {{/each}}
+            </span>
+          </div>
+        </li>
+        {{/if}}
+
+        <!-- Dotes / ItemChoices -->
+        {{#if hasChosenItemChoices}}
+        <li class="summary-detail-item">
+          <i class="fas fa-star text-warning"></i>
+          <div>
+            <strong>Características / Dotes elegidas:</strong>
+            <span>
+              {{#each chosenItemChoiceLabels}}
+                {{this}}{{#unless @last}}, {{/unless}}
+              {{/each}}
+            </span>
+          </div>
+        </li>
+        {{/if}}
+
+        <!-- Conjuros nuevos -->
+        {{#if state.chosenSpells.length}}
+        <li class="summary-detail-item">
+          <i class="fas fa-book-sparkles text-primary"></i>
+          <div>
+            <strong>Conjuros agregados:</strong>
+            <span>
+              {{#each state.chosenSpells}}
+                {{this.name}}{{#unless @last}}, {{/unless}}
+              {{/each}}
+            </span>
+          </div>
+        </li>
+        {{/if}}
+      </ul>
+
+      <!-- Botón Gigante de Acción -->
+      <div class="confirm-btn-container">
+        <button type="button" class="wizard-btn-confirm" data-action="confirmLevelUp">
+          <i class="fas fa-check-circle"></i> Confirmar Subida de Nivel
+        </button>
+      </div>
+    </div>
+    {{/if}}
+
+  </div>
+
+  {{!-- ── Navegación footer ── --}}
+  <div class="wizard-footer">
+    <button type="button" data-action="prevStep"{{#unless canGoPrev}} disabled{{/unless}}><i class="fas fa-chevron-left"></i> Anterior</button>
+    <span class="step-indicator"><strong>{{stepLabel}}</strong> &mdash; {{step}} / 3</span>
+    {{#unless isLastStep}}
+    <button type="button" data-action="nextStep"{{#unless canGoNext}} disabled{{/unless}}>Siguiente <i class="fas fa-chevron-right"></i></button>
+    {{else}}<span></span>{{/unless}}
+  </div>
+
+</div>
