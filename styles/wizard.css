@@ -2093,3 +2093,110 @@
 .wizard-btn-confirm i {
   font-size: 1.1em;
 }
+
+/* ==========================================================================
+   Character Wizard - Subclass Selection Card Layout & Aesthetics
+   ========================================================================== */
+
+.levelup-subclass-section {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.subclass-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.subclass-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  user-select: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.subclass-card:hover {
+  background: rgba(176, 145, 58, 0.06);
+  border-color: rgba(176, 145, 58, 0.6);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3), 0 0 10px rgba(176, 145, 58, 0.2);
+}
+
+.subclass-card.selected {
+  background: rgba(176, 145, 58, 0.15);
+  border-color: var(--dnd5e-color-gold, #b0913a);
+  box-shadow: 0 8px 20px rgba(176, 145, 58, 0.25), 0 0 15px rgba(176, 145, 58, 0.35);
+  transform: translateY(-2px);
+}
+
+.subclass-card-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: border-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.subclass-card.selected .subclass-card-img {
+  border-color: var(--dnd5e-color-gold, #b0913a);
+  box-shadow: 0 0 8px rgba(176, 145, 58, 0.4);
+}
+
+.subclass-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.subclass-card-title {
+  margin: 0;
+  font-family: var(--dnd5e-font-heading, "Signika", sans-serif);
+  font-size: 1.15em;
+  font-weight: bold;
+  color: var(--color-text-light-highlight, #f1e6c9);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  transition: color 0.2s ease;
+}
+
+.subclass-card:hover .subclass-card-title,
+.subclass-card.selected .subclass-card-title {
+  color: #fff;
+}
+
+.subclass-card-desc {
+  margin: 0;
+  font-size: 0.85em;
+  line-height: 1.4;
+  color: rgba(240, 234, 214, 0.7);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.summary-subclass {
+  color: var(--dnd5e-color-gold, #b0913a);
+  font-weight: bold;
+  font-size: 1.1em;
+  text-shadow: 0 0 8px rgba(176, 145, 58, 0.2);
+}
