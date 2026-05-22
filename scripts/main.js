@@ -44,6 +44,29 @@ Hooks.on("getActorSheetHeaderButtons", (sheet, buttons) => {
   });
 });
 
+Hooks.once("tidy5e-sheet.ready", (api) => {
+  api.registerActorHeaderControls({
+    controls: [
+      {
+        icon: "fas fa-arrow-up",
+        label: "Subir de Nivel",
+        visible() {
+          const actor = this.actor ?? this.document;
+          if (!actor || actor.type !== "character") return false;
+          if (!actor.isOwner) return false;
+          return !!actor.items.find(i => i.type === "class");
+        },
+        async onClickAction() {
+          const actor = this.actor ?? this.document;
+          if (actor) {
+            new LevelUpWizardApp(actor).render({ force: true });
+          }
+        }
+      }
+    ]
+  });
+});
+
 Hooks.once("ready", async () => {
   const existing = document.querySelector("#actors .header-actions");
   if (existing && !existing.querySelector(".character-wizard-btn")) {
